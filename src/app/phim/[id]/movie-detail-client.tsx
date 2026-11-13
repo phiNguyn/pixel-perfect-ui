@@ -442,7 +442,7 @@ export default function MovieDetail({ id }: { id: string }) {
                         }
                       >
                         <iframe
-                          className="w-[90vw] md:w-[560px] md:h-[315px]"
+                          className="w-[90vw] md:w-[70vw] h-[60vh] md:h-[80vh]"
                           src={`https://www.youtube.com/embed/${movie.trailer_url.split("v=")[1]}`}
                           title="YouTube video player"
                           frameBorder={0}

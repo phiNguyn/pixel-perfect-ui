@@ -258,7 +258,7 @@ function CommentThread({
 
     return (
       <div className="flex items-center gap-1.5 text-muted-foreground">
-        <Button
+        {/* <Button
           variant="ghost"
           size="sm"
           onClick={() => onLike(comment._id)}
@@ -267,7 +267,7 @@ function CommentThread({
         >
           <ThumbsUp className="w-3 h-3" />{" "}
           {comment.likes > 0 ? comment.likes : ""}
-        </Button>
+        </Button> */}
         {canInteract && (
           <Button
             variant="ghost"

@@ -68,7 +68,7 @@ export default function SiteFooter() {
           </div>
 
           <div className="flex-col md:flex-row flex gap-2">
-            <div className="flex-col md:flex-row flex items-center gap-2">
+            {/* <div className="flex-col md:flex-row flex items-center gap-2">
               <a
                 href="https://unikorn.vn/p/pinuss-flix?ref=embed-pinuss-flix"
                 target="_blank"
@@ -89,7 +89,7 @@ export default function SiteFooter() {
                   className="h-8 md:h-12 w-auto"
                 />
               </a>
-            </div>
+            </div> */}
             <div className="hidden md:block">
               <InstallButton />
             </div>

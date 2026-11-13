@@ -18,7 +18,7 @@ export const Modal = ({
   return (
     <Dialog>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="w-auto max-w-2xl">
+      <DialogContent className="w-auto max-w-max">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold leading-none tracking-tight">
             {title}
