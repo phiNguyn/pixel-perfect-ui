@@ -1,10 +1,12 @@
 "use client";
 
 import { Search, XIcon } from "lucide-react";
+import Link from "next/link";
 import BaseDrawer from "./BaseDrawer";
 import MovieCardSeach from "@/components/features/Movies/MovieCardSeach";
 import SearchHistoryList from "@/components/features/Home/SearchHistoryList";
 import Empty from "@/components/Common/Empty";
+import { Button } from "@/components/ui/button";
 import type { Movie, SearchMovie } from "@/lib/api/movies/movieInterface";
 
 type MobileSearchSheetProps = {
@@ -46,19 +48,29 @@ export default function MobileSearchSheet({
                 <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
               </div>
             ) : results.length > 0 ? (
-              results
-                .filter(
-                  (item) =>
-                    !item.category.some((cat) => cat.slug === "phim-18"),
-                )
-                .map((item) => (
-                  <MovieCardSeach
-                    movie={item as Movie}
-                    source={item.source}
-                    key={`sheet-${item.source}-${item._id}`}
-                    onSelect={closeSearch}
-                  />
-                ))
+              <>
+                {results
+                  .filter(
+                    (item) =>
+                      !item.category.some((cat) => cat.slug === "phim-18"),
+                  )
+                  .map((item) => (
+                    <MovieCardSeach
+                      movie={item as Movie}
+                      source={item.source}
+                      key={`sheet-${item.source}-${item._id}`}
+                      onSelect={closeSearch}
+                    />
+                  ))}
+                <Button variant="default" className="w-full mt-1" asChild>
+                  <Link
+                    href={`/search?q=${encodeURIComponent(debouncedSearch)}&page=1`}
+                    onClick={closeSearch}
+                  >
+                    Xem tất cả
+                  </Link>
+                </Button>
+              </>
             ) : (
               <Empty
                 icon={Search}

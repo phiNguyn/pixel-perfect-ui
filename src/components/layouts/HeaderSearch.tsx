@@ -6,6 +6,8 @@ import Empty from "@/components/Common/Empty";
 import MovieCardSeach from "@/components/features/Movies/MovieCardSeach";
 import SearchHistoryList from "@/components/features/Home/SearchHistoryList";
 import type { SearchMovie } from "@/lib/api/movies/movieInterface";
+import { Button } from "../ui/button";
+import Link from "next/link";
 
 type HeaderSearchProps = {
   isOpen: boolean;
@@ -77,6 +79,17 @@ export function HeaderSearch({
                     }}
                   />
                 ))}
+                <Button variant="default" className="w-full" asChild>
+                  <Link
+                    href={`/search?q=${encodeURIComponent(debouncedSearch)}&page=1`}
+                    onClick={() => {
+                      onSearchChange("");
+                      onClose();
+                    }}
+                  >
+                    Xem tất cả
+                  </Link>
+                </Button>
               </div>
             ) : (
               <Empty

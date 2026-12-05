@@ -51,6 +51,30 @@ export interface SearchMovie extends Movie {
   source: "ophim" | "phimapi" | "nguonc";
 }
 
+export interface SearchMoviesListResponse {
+  status: boolean;
+  msg: string;
+  message?: string;
+  data: {
+    titlePage?: string;
+    breadCrumb?: Array<{
+      name: string;
+      isCurrent: boolean;
+      position: number;
+    }>;
+    items: SearchMovie[];
+    params: {
+      keyword?: string;
+      pagination: {
+        totalItems: number;
+        totalItemsPerPage: number;
+        currentPage: number;
+        totalPages?: number;
+      };
+    };
+  };
+}
+
 export interface TMDB {
   type: string;
   id: string;

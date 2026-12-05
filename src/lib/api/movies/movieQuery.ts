@@ -77,12 +77,29 @@ export const useQuerySearchMovie = <TData = unknown>(q: string) => {
   });
 };
 export const useQueryPhimApiSearchMovie = <TData = unknown>(q: string) => {
-  return useQuery<TData>({
+    return useQuery<TData>({
     queryKey: ["phimapi", q],
     enabled: !!q,
     queryFn: () => phimApi.searchMovie<TData>(q as string),
     retry: false,
     staleTime: 5 * 60 * 1000,
+  });
+};
+
+// Tìm kiếm có phân trang (dùng cho trang /search)
+export const useQueryPhimApiSearchMoviePaged = <TData = unknown>(
+  q: string,
+  page = 1,
+  limit = 24,
+) => {
+  return useQuery<TData>({
+    queryKey: ["phimapi-search-paged", q, page, limit],
+    enabled: !!q,
+    queryFn: () => phimApi.searchMoviePaged<TData>(q, page, limit),
+    retry: false,
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    placeholderData: keepPreviousData,
   });
 };
 export const useMovieRecommendations = (categorySlug: string) => {

@@ -13,13 +13,6 @@ export type Theme = {
 
 export const THEMES: Theme[] = [
   {
-    id: "light",
-    name: "Vietwo Channel",
-    description: "Không phải Vieon",
-    color: "#aff33e",
-    bgColor: "#0b1519",
-  },
-  {
     id: "zen-inspired",
     name: "Zen Inspired",
     description: "Vừa thiền vừa coi phim",
@@ -32,6 +25,13 @@ export const THEMES: Theme[] = [
     description: "Minimal và trung tính",
     color: "#f5f5f5",
     bgColor: "#171717",
+  },
+  {
+    id: "light",
+    name: "Vietwo Channel",
+    description: "Không phải Vieon",
+    color: "#aff33e",
+    bgColor: "#0b1519",
   },
   {
     id: "midnight-neon",

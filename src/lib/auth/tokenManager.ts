@@ -58,7 +58,11 @@ export function getTokens(): AuthTokens | null {
 }
 
 /**
- * Save tokens to localStorage
+ * Save tokens to localStorage and sync them into the auth store.
+ *
+ * The store is persisted with the same localStorage key, so updating only
+ * localStorage would be overwritten by the next store write. We therefore
+ * update the store as well (lazy import avoids a circular dependency).
  */
 export function saveTokens(tokens: AuthTokens): void {
   if (typeof window === "undefined") return;
@@ -78,6 +82,15 @@ export function saveTokens(tokens: AuthTokens): void {
         },
       })
     );
+
+    // Keep the in-memory store in sync so the persisted state stays correct.
+    import("@/stores/useAuthStore")
+      .then(({ useAuthStore }) => {
+        useAuthStore.getState().setTokens(tokens);
+      })
+      .catch(() => {
+        // ignore - localStorage already holds the new tokens
+      });
   } catch (error) {
     console.error("Failed to save tokens:", error);
   }
@@ -106,6 +119,15 @@ export function clearTokens(): void {
         })
       );
     }
+
+    // Keep the in-memory store in sync so the persisted state stays correct.
+    import("@/stores/useAuthStore")
+      .then(({ useAuthStore }) => {
+        useAuthStore.getState().logout();
+      })
+      .catch(() => {
+        // ignore - localStorage already cleared
+      });
   } catch (error) {
     console.error("Failed to clear tokens:", error);
   }
@@ -123,7 +145,10 @@ export async function refreshAccessToken(): Promise<string> {
   }
 
   try {
-    const response = await axios.post<{ accessToken: string }>(
+    const response = await axios.post<{
+      accessToken: string;
+      refreshToken: string;
+    }>(
       `${API_BASE_URL}/auth/refresh`,
       { refreshToken: tokens.refreshToken },
       {
@@ -135,10 +160,10 @@ export async function refreshAccessToken(): Promise<string> {
 
     const newAccessToken = response.data.accessToken;
 
-    // Save the new access token
+    // Save the new tokens - the refresh token is rotated on every refresh
     saveTokens({
       accessToken: newAccessToken,
-      refreshToken: tokens.refreshToken,
+      refreshToken: response.data.refreshToken ?? tokens.refreshToken,
     });
 
     return newAccessToken;

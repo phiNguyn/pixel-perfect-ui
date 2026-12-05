@@ -206,7 +206,8 @@ export function AuthProvider({ children }: AuthProviderProps): JSX.Element {
 
   const logout = useCallback(async () => {
     try {
-      await authApi.logout();
+      const currentTokens = useAuthStore.getState().tokens;
+      await authApi.logout(currentTokens?.refreshToken);
     } catch {
       // Ignore logout API errors
     } finally {

@@ -23,6 +23,17 @@ export class PhimApi extends BaseApi {
   async searchMovie<T>(queryParam: string): Promise<T> {
     return this.get<T>(`/tim-kiem?keyword=${queryParam}&limit=10`);
   }
+
+  // Tìm kiếm có phân trang
+  async searchMoviePaged<T>(
+    keyword: string,
+    page = 1,
+    limit = 24,
+  ): Promise<T> {
+    return this.get<T>(
+      `/tim-kiem?keyword=${encodeURIComponent(keyword)}&limit=${limit}&page=${page}`,
+    );
+  }
 }
 
 export const phimApi = new PhimApi();

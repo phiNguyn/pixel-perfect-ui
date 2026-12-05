@@ -8,10 +8,8 @@ import {
   Trophy,
   CalendarHeart,
   Sparkles,
-  LogIn,
   ShieldCheck,
-  X,
-  ArrowRight,
+  Film,
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -37,54 +35,33 @@ interface LoginBenefitsCardProps {
 
 const STORAGE_PREFIX = "pinuss-flix-login-benefits:";
 
+/** Accent gold sampled from the reference design. */
+const GOLD = "#fab536";
+
 const BENEFITS = [
   {
     icon: Cloud,
     title: "Đồng bộ đa thiết bị",
     desc: "Lịch sử & lịch xem lưu trên đám mây, đổi máy vẫn còn.",
-    color: "text-sky-400",
-    bg: "bg-sky-500/10",
     href: "/watch-histories",
   },
   {
     icon: CalendarHeart,
     title: "Lịch xem cá nhân hoá",
     desc: "Lên kế hoạch xem phim mỗi ngày, nhắc nhở thông minh.",
-    color: "text-rose-400",
-    bg: "bg-rose-500/10",
     href: "/watch-calendar",
   },
   {
     icon: MessageSquare,
     title: "Bình luận & thảo luận",
     desc: "Chia sẻ cảm nhận, phản hồi cùng cộng đồng người xem.",
-    color: "text-violet-400",
-    bg: "bg-violet-500/10",
     href: "/watch-histories",
   },
   {
     icon: Trophy,
     title: "Bảng xếp hạng",
     desc: "Ghi danh thời gian xem, leo top bảng xếp hạng tuần.",
-    color: "text-amber-400",
-    bg: "bg-amber-500/10",
     href: "/leaderboard",
-  },
-  {
-    icon: Sparkles,
-    title: "Gợi ý riêng cho bạn",
-    desc: "Đề xuất phim chính xác hơn dựa trên lịch sử cá nhân.",
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10",
-    href: "/watch-histories",
-  },
-  {
-    icon: ShieldCheck,
-    title: "An toàn dữ liệu",
-    desc: "Tài khoản bảo mật, không lo mất dữ liệu khi xoá trình duyệt.",
-    color: "text-cyan-400",
-    bg: "bg-cyan-500/10",
-    href: "/settings",
   },
 ];
 
@@ -92,7 +69,7 @@ export default function LoginBenefitsCard({
   storageKey,
   dismissDays = 7,
   title = "Mở khoá trải nghiệm xem phim trọn vẹn",
-  subtitle = "Đăng nhập miễn phí trong vài giây để dùng đủ tính năng của PinussFlix.",
+  subtitle = "Đăng nhập miễn phí trong vài giây để dùng đủ tính năng",
   variant = "hero",
   className,
   dismissible = true,
@@ -126,149 +103,159 @@ export default function LoginBenefitsCard({
       className={cn("relative", isHero ? "py-4" : "py-2", className)}
       aria-label="Đăng nhập để mở khoá tính năng"
     >
-      <div className={cn("max-w-[1560px] mx-auto")}>
+      <div className="max-w-[1560px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
           className={cn(
-            "relative overflow-hidden rounded-2xl border border-primary/20",
-            "bg-gradient-to-br from-primary/15 via-background/60 to-background/30 backdrop-blur-xl",
-            "shadow-[0_8px_40px_-12px_hsl(var(--primary)/0.35)]",
+            "relative isolate overflow-hidden rounded-3xl border border-white/5",
+            // Base: horizontal hue shift from cool navy (left) to warm brown (right)
+            "bg-[#14151a]",
           )}
         >
-          {/* Decorative glow */}
+          {/* Layer 1 — horizontal hue shift: cool navy -> espresso -> warm amber-brown */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-primary/30 blur-3xl"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,#14151a_0%,#10131c_18%,#1c150d_42%,#241a10_68%,#2e1e0f_86%,#3a260e_100%)]"
           />
+          {/* Layer 2 — top cool vignette */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl"
+            className="absolute inset-x-0 top-0 -z-10 h-24 bg-[linear-gradient(180deg,rgba(10,12,20,0.9)_0%,rgba(10,12,20,0)_100%)]"
           />
-
-          {/* {dismissible && (
-            <button
-              onClick={handleDismiss}
-              aria-label="Đóng"
-              className="absolute top-3 right-3 z-10 p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-background/50 transition-colors"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )} */}
+          {/* Layer 3 — bottom-right warm wash */}
+          <div
+            aria-hidden
+            className="absolute -bottom-32 -right-24 -z-10 h-72 w-[38rem] rounded-full bg-[#452c0e]/70 blur-[90px]"
+          />
+          {/* Layer 4 — amber bloom behind the medallion */}
+          <div
+            aria-hidden
+            className="absolute right-16 top-1/2 -z-10 h-56 w-56 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(250,181,54,0.38)_0%,rgba(250,181,54,0.12)_45%,transparent_70%)]"
+          />
+          {/* Layer 5 — soft warm bloom behind the right column */}
+          <div
+            aria-hidden
+            className="absolute right-1/4 top-1/2 -z-10 h-48 w-72 -translate-y-1/2 rounded-full bg-[#2c1e11]/70 blur-[70px]"
+          />
+          {/* Layer 6 — bottom edge fade */}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 -z-10 h-10 bg-[linear-gradient(180deg,rgba(16,14,17,0)_0%,rgba(16,14,17,0.9)_100%)]"
+          />
 
           <div
             className={cn(
-              "relative grid gap-6 p-5 sm:p-6 md:p-8",
+              "relative grid items-center gap-6",
               isHero
-                ? "md:grid-cols-[1.05fr_1.6fr] md:gap-10"
-                : "md:grid-cols-[1fr_1.4fr]",
+                ? "px-6 py-6 sm:px-8 sm:py-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12 lg:py-8"
+                : "px-5 py-5 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-8",
             )}
           >
-            {/* Left: Header & CTA */}
+            {/* ---------------- Left column ---------------- */}
             <div className="flex flex-col justify-center">
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+              {/* Badge pill */}
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#906729]/40 bg-[#fab536]/12 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#fab536]">
                 <Sparkles className="h-3 w-3" />
                 Miễn phí
               </span>
+
               <h2
                 className={cn(
-                  "mt-3 font-bold text-foreground leading-tight tracking-tight",
+                  "mt-3 font-bold text-[#a2958c] tracking-tight",
                   isHero
-                    ? "text-2xl sm:text-3xl md:text-[2rem]"
-                    : "text-xl sm:text-2xl",
+                    ? "text-[26px] sm:text-[30px] lg:text-[32px]"
+                    : "text-2xl sm:text-[28px]",
                 )}
+                // NOTE: `leading-*` is dropped by tailwind-merge when combined with
+                // arbitrary `text-[Npx]`, so line-height is set inline instead.
+                style={{ lineHeight: 1.08 }}
               >
                 {title}
               </h2>
-              <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-md">
-                {subtitle}
-              </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-3.5">
                 <Button
-                  size="lg"
                   onClick={openLoginModal}
-                  className="h-11 px-6 text-sm font-semibold shadow-lg shadow-primary/30"
+                  className={cn(
+                    "h-8 rounded-full border-0 px-5 text-[13px] font-semibold text-[#140700]",
+                    "shadow-none transition-transform hover:scale-[1.03] hover:bg-[#f9b538]",
+                    "focus-visible:ring-[#fab536]/50",
+                  )}
+                  style={{ backgroundColor: GOLD }}
                 >
-                  <LogIn className="h-4 w-4 mr-2" />
                   Đăng nhập ngay
                 </Button>
-                {/* {dismissible && (
-                  <button
-                    onClick={handleDismiss}
-                    className="text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline"
-                  >
-                    Để sau
-                  </button>
-                )} */}
               </div>
             </div>
 
-            {/* Right: Benefits grid */}
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {BENEFITS.map((b, i) => {
-                const Icon = b.icon;
-                const content = (
-                  <>
-                    <span
-                      className={cn(
-                        "flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg",
-                        b.bg,
-                        b.color,
-                      )}
-                    >
-                      <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <p className="text-sm font-semibold text-foreground leading-snug">
-                          {b.title}
-                        </p>
-                        <ArrowRight
-                          className={cn(
-                            "h-3 w-3 opacity-60 transition-all duration-300",
-                            b.color,
-                            b.href &&
-                              "group-hover:opacity-100 group-hover:translate-x-0.5",
-                          )}
-                        />
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed line-clamp-2">
-                        {b.desc}
-                      </p>
-                    </div>
-                  </>
-                );
+            {/* ---------------- Right column ---------------- */}
+            <div className="flex flex-col justify-center lg:pr-40">
+              <p className="max-w-md text-[13px] sm:text-sm leading-relaxed text-[#d0c7be]">
+                {subtitle}
+              </p>
 
-                return (
-                  <motion.li
-                    key={b.title}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: 0.05 * i }}
-                    className={cn(
-                      "flex items-start gap-3 rounded-xl border border-border/40 bg-background/40 p-3 backdrop-blur-sm transition-colors",
-                      b.href
-                        ? "group cursor-pointer hover:border-primary/30 hover:bg-background/60"
-                        : "",
-                    )}
-                  >
-                    {b.href ? (
+              <div className="mt-2.5">
+                <Button
+                  variant="ghost"
+                  onClick={openLoginModal}
+                  className={cn(
+                    "h-8 rounded-full border border-[#fab536]/70 px-4 text-[13px] font-semibold text-[#fab536]",
+                    "hover:bg-[#fab536]/10 hover:text-[#f9b538] hover:border-[#fab536]",
+                    "focus-visible:ring-[#fab536]/50",
+                  )}
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Xem ngay
+                </Button>
+              </div>
+
+              {/* Benefit chips */}
+              <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                {BENEFITS.map((b) => {
+                  const Icon = b.icon;
+                  return (
+                    <motion.li
+                      key={b.title}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="group"
+                    >
                       <Link
                         href={b.href}
-                        className="flex items-start gap-3 w-full outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded-lg"
                         prefetch={false}
+                        title={b.desc}
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#cfcbc0]/80 outline-none transition-colors hover:text-[#fab536] focus-visible:text-[#fab536]"
                       >
-                        {content}
+                        <Icon
+                          className="h-3.5 w-3.5 text-[#fab536]/80 transition-colors group-hover:text-[#fab536]"
+                          strokeWidth={2.2}
+                        />
+                        {b.title}
                       </Link>
-                    ) : (
-                      content
-                    )}
-                  </motion.li>
-                );
-              })}
-            </ul>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* ---------------- Far-right decorative medallion ---------------- */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 lg:block"
+            >
+              <Film
+                className="h-9 w-9"
+                strokeWidth={1.6}
+                style={{
+                  color: GOLD,
+                  filter:
+                    "drop-shadow(0 0 14px rgba(250,181,54,0.55)) drop-shadow(0 0 34px rgba(250,181,54,0.25))",
+                }}
+              />
+            </div>
           </div>
         </motion.div>
       </div>

@@ -145,17 +145,19 @@ class AuthApiClient {
     return data;
   }
 
-  async refreshToken(refreshToken: string): Promise<{ accessToken: string }> {
-    const response = await this.client.post<{ accessToken: string }>(
-      "/auth/refresh",
-      { refreshToken }
-    );
+  async refreshToken(
+    refreshToken: string
+  ): Promise<{ accessToken: string; refreshToken: string }> {
+    const response = await this.client.post<{
+      accessToken: string;
+      refreshToken: string;
+    }>("/auth/refresh", { refreshToken });
     return response.data;
   }
 
-  async logout(): Promise<void> {
+  async logout(refreshToken?: string): Promise<void> {
     try {
-      await this.client.post("/auth/logout");
+      await this.client.post("/auth/logout", refreshToken ? { refreshToken } : {});
     } finally {
       clearTokens();
     }
