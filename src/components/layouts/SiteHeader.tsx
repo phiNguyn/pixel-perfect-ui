@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowLeft, Search, User } from "lucide-react";
+import { ArrowLeft, User } from "lucide-react";
 import { useQueryCategories } from "@/lib/api/categories/categorieQuery";
 import {
   useQueryMovies,
@@ -36,7 +36,6 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const { user, isAuthenticated, logout, openLoginModal } = useAuth();
 
-  const [searchOpen, setSearchOpen] = useState(false);
   const [searchSheetOpen, setSearchSheetOpen] = useState(false);
   const [browseSheetOpen, setBrowseSheetOpen] = useState(false);
   const [accountSheetOpen, setAccountSheetOpen] = useState(false);
@@ -151,26 +150,13 @@ export default function SiteHeader() {
             </div>
 
             <div className="hidden md:flex items-center gap-1">
-              {searchOpen ? (
-                <HeaderSearch
-                  isOpen={searchOpen}
-                  search={search}
-                  debouncedSearch={value}
-                  results={searchMovieData}
-                  isLoading={isSearchLoading}
-                  onSearchChange={setSearch}
-                  onClose={() => setSearchOpen(false)}
-                />
-              ) : (
-                <button
-                  aria-label="Tìm kiếm"
-                  name="search"
-                  onClick={() => setSearchOpen(true)}
-                  className="p-2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  <Search className="w-5 h-5" />
-                </button>
-              )}
+              <HeaderSearch
+                search={search}
+                debouncedSearch={value}
+                results={searchMovieData}
+                isLoading={isSearchLoading}
+                onSearchChange={setSearch}
+              />
               <StreakBadgeButton />
               <NotificationBell />
               <ThemeSelector />

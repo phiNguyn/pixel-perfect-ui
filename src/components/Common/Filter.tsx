@@ -221,16 +221,10 @@ const FilterContent: FC<FilterContentProps> = ({
   );
 };
 
-// ---------- Filter ----------
+// ---------- useFilterOptions ----------
 
-export const Filter: FC<OrderFilterProps> = ({
-  addQuery,
-  getFilterValue,
-  clearAll,
-}) => {
-  const [open, setOpen] = useState(false);
-  const isMobile = useIsMobile();
-
+/** Hook dùng chung để lấy options (categories / countries / years) + trạng thái đang chọn */
+const useFilterOptions = () => {
   const { data: categoriesData, isLoading: categoriesLoading } =
     useQueryCategories();
   const { data: countriesData, isLoading: countriesLoading } = useQueryMovies(
@@ -246,6 +240,35 @@ export const Filter: FC<OrderFilterProps> = ({
       true,
       "nam-phat-hanh",
     );
+
+  return {
+    categoriesData,
+    categoriesLoading,
+    countriesData,
+    countriesLoading,
+    yearsData,
+    yearsLoading,
+  };
+};
+
+// ---------- Filter ----------
+
+export const Filter: FC<OrderFilterProps> = ({
+  addQuery,
+  getFilterValue,
+  clearAll,
+}) => {
+  const [open, setOpen] = useState(false);
+  const isMobile = useIsMobile();
+
+  const {
+    categoriesData,
+    categoriesLoading,
+    countriesData,
+    countriesLoading,
+    yearsData,
+    yearsLoading,
+  } = useFilterOptions();
 
   const selectedCategories =
     (getFilterValue("category", "array") as string[]) ?? [];
@@ -359,7 +382,7 @@ export const Filter: FC<OrderFilterProps> = ({
           Bộ lọc
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-full p-0">
+      <SheetContent className="w-full p-0 rounded-2xl">
         <SheetHeader className="p-4 pb-0">
           <SheetTitle>Bộ lọc</SheetTitle>
         </SheetHeader>
@@ -370,7 +393,7 @@ export const Filter: FC<OrderFilterProps> = ({
           <FilterContent {...contentProps} />
         </div>
         <SheetFooter className="p-4">
-          <div className="flex items-center gap-3">
+          <div className="flex w-full items-start gap-3">
             <Button size="sm" variant="link" onClick={() => setOpen(false)}>
               Đóng
             </Button>

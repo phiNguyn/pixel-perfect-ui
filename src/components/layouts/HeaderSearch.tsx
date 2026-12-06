@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Search } from "lucide-react";
 import Empty from "@/components/Common/Empty";
 import MovieCardSeach from "@/components/features/Movies/MovieCardSeach";
@@ -10,53 +10,55 @@ import { Button } from "../ui/button";
 import Link from "next/link";
 
 type HeaderSearchProps = {
-  isOpen: boolean;
   search: string;
   debouncedSearch: string;
   results: SearchMovie[];
   isLoading: boolean;
   onSearchChange: (value: string) => void;
-  onClose: () => void;
 };
 
 export function HeaderSearch({
-  isOpen,
   search,
   debouncedSearch,
   results,
   isLoading,
   onSearchChange,
-  onClose,
 }: HeaderSearchProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!wrapperRef.current?.contains(event.target as Node)) {
-        onClose();
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [onClose]);
+  const [isFocused, setIsFocused] = useState(false);
 
   const filteredResults = results.filter(
     (item) => !item.category.some((cat) => cat.slug === "phim-18"),
   );
 
+  const closePanel = () => setIsFocused(false);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!wrapperRef.current?.contains(event.target as Node)) {
+        closePanel();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
-    <div className="relative" ref={wrapperRef}>
+    <div
+      className="relative"
+      ref={wrapperRef}
+      onFocus={() => setIsFocused(true)}
+    >
       <input
         type="text"
         placeholder="Tìm phim, diễn viên..."
         className="bg-secondary text-foreground px-4 py-2 rounded-full text-sm w-64 outline-none border border-border focus:border-primary/50 transition-colors"
-        autoFocus
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
       />
       <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-      {isOpen && (
+      {isFocused && (
         <div
           className="absolute top-14 left-0 flex flex-col gap-4 max-h-[80dvh] w-[300px] bg-background p-4 rounded-lg border border-border/50 shadow-lg overflow-y-auto scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent"
           onClick={(e) => e.stopPropagation()}
@@ -75,7 +77,7 @@ export function HeaderSearch({
                     key={`${item.source}-${item._id}`}
                     onSelect={() => {
                       onSearchChange("");
-                      onClose();
+                      closePanel();
                     }}
                   />
                 ))}
@@ -84,7 +86,7 @@ export function HeaderSearch({
                     href={`/search?q=${encodeURIComponent(debouncedSearch)}&page=1`}
                     onClick={() => {
                       onSearchChange("");
-                      onClose();
+                      closePanel();
                     }}
                   >
                     Xem tất cả
@@ -102,7 +104,7 @@ export function HeaderSearch({
             <SearchHistoryList
               onSelect={() => {
                 onSearchChange("");
-                onClose();
+                closePanel();
               }}
             />
           )}

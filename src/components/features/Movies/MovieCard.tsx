@@ -87,7 +87,7 @@ export default function MovieCard({
         </div>
         <div className="absolute top-2 left-2 flex gap-1">
           {movie.quality && (
-            <span className="bg-primary text-primary-foreground text-[10px] font-bold px-1.5 py-0.5 rounded">
+            <span className="bg-primary text-primary-foreground text-[10px] font-bold px-1 py-0.5 rounded">
               {movie.quality}
             </span>
           )}
@@ -115,10 +115,13 @@ export default function MovieCard({
           </div>
         </div>
       </div>
-      <h3 className="mt-2 text-xs font-medium text-foreground line-clamp-2 leading-snug">
+      <div className="mt-2 text-xs md:text-sm font-medium text-foreground line-clamp-1 leading-snug">
         {movie.name}
-      </h3>
-      <p className="text-[10px] text-muted-foreground mt-0.5">
+      </div>
+      <div className="text-[10px] md:text-xs text-muted-foreground line-clamp-1 leading-snug">
+        {movie.origin_name}
+      </div>
+      <p className="text-[8px] md:text-[10px] text-muted-foreground mt-0.5 line-clamp-1">
         {movie.year} · {movie?.country?.map((item) => item.name).join(", ")}
       </p>
     </div>

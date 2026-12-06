@@ -60,7 +60,7 @@ export default function MovieRow({
 
           <div
             ref={scrollRef}
-            className="flex gap-3 overflow-x-auto scrollbar-hide pb-2"
+            className="flex gap-2.5 md:gap-4 overflow-x-auto scrollbar-hide pb-2"
           >
             {loading ? (
               <SkeletonCard
