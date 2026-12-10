@@ -128,7 +128,11 @@ export default function MovieCard({
   );
 
   return (
-    <Link href={`/phim/${movie.slug}?source=${source}`} onClick={handleClick}>
+    <Link
+      href={`/phim/${movie.slug}?source=${source}`}
+      onClick={handleClick}
+      draggable={false}
+    >
       <MoviePreview movie={movie} source={source}>
         {cardContent}
       </MoviePreview>

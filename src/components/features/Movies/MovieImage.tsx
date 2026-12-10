@@ -62,6 +62,7 @@ export default function MovieImage({
         )}
         loading="lazy"
         decoding="async"
+        draggable={false}
         onLoad={() => setLoaded(true)}
         onError={() => {
           setImgSrc(fallback.src);

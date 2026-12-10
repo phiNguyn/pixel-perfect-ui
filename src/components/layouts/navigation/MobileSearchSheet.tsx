@@ -85,7 +85,7 @@ export default function MobileSearchSheet({
         <div className="relative shrink-0">
           <input
             type="text"
-            placeholder="Tìm phim, diễn viên..."
+            placeholder="Tìm phim ..."
             className="bg-secondary text-foreground px-4 py-2.5 pr-10 rounded-full text-base w-full outline-none border border-border focus:border-primary/50 transition-colors"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}

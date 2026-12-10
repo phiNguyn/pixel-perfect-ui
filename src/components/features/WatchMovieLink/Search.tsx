@@ -56,7 +56,7 @@ const WatchMovieLinkSearch = () => {
         <div className="relative z-10" ref={wrapperRef}>
           <input
             type="text"
-            placeholder="Tìm phim, diễn viên..."
+            placeholder="Tìm phim ..."
             className="bg-secondary text-foreground px-4 py-2 rounded-full text-sm w-64 outline-none border border-border focus:border-primary/50 transition-colors"
             autoFocus
             value={search}
