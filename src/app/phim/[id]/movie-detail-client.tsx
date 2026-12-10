@@ -551,6 +551,9 @@ export default function MovieDetail({ id }: { id: string }) {
                     movieSlug={movie.slug}
                     movieTitle={movie.name}
                     source={isPhimApi ? "phimapi" : "ophim"}
+                    episodes={selectedServer?.server_data}
+                    selectedEpSlug={selectedEp.slug}
+                    onSelectEp={handleSelectEp}
                     adSegments={
                       isPhimApi
                         ? [

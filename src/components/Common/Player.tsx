@@ -18,6 +18,8 @@ import {
   SkipForward,
   Loader2,
   ChevronLeft,
+  ChevronDown,
+  ListVideo,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -38,8 +40,22 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Slider } from "@/components/ui/slider";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 import useDebounce from "@/hooks/useDebounce";
+
+export interface PlayerEpisode {
+  name: string;
+  slug: string;
+  link_m3u8?: string;
+}
 
 export interface AdSegment {
   /** Start time in seconds */
@@ -62,6 +78,12 @@ interface MoviePlayerProps {
   movieSlug?: string;
   movieTitle?: string;
   source?: string;
+  /** Danh sách tập để hiện nút chọn tập */
+  episodes?: PlayerEpisode[];
+  /** Slug của tập đang phát */
+  selectedEpSlug?: string;
+  /** Gọi khi người dùng chọn tập khác */
+  onSelectEp?: (ep: PlayerEpisode) => void;
 }
 
 const formatTime = (seconds: number): string => {
@@ -90,6 +112,9 @@ export default function MoviePlayer({
   movieSlug = "",
   movieTitle = "",
   source = "ophim",
+  episodes = [],
+  selectedEpSlug,
+  onSelectEp,
 }: MoviePlayerProps) {
   const hasResumed = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -116,6 +141,8 @@ export default function MoviePlayer({
   const [currentQuality, setCurrentQuality] = useState(-1); // -1 = Auto
   const [isPiPSupported, setIsPiPSupported] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [isEpSheetOpen, setIsEpSheetOpen] = useState(false);
+  const selectedEpRef = useRef<HTMLButtonElement>(null);
 
   const [previewTime, setPreviewTime] = useState<number | null>(null);
   const [hoverPosition, setHoverPosition] = useState<number | null>(null);
@@ -494,6 +521,23 @@ export default function MoviePlayer({
     }
   }, [isPlaying]);
 
+  useEffect(() => {
+    if (!isEpSheetOpen) return;
+    const timeout = setTimeout(() => {
+      selectedEpRef.current?.scrollIntoView({
+        block: "center",
+        behavior: "smooth",
+      });
+    }, 350);
+    return () => clearTimeout(timeout);
+  }, [isEpSheetOpen, selectedEpSlug]);
+
+  const handleSelectEpisode = (ep: PlayerEpisode) => {
+    setIsEpSheetOpen(false);
+    if (ep.slug === selectedEpSlug) return;
+    onSelectEp?.(ep);
+  };
+
   const togglePlay = () => {
     if (!videoRef.current) return;
     if (isPlaying) {
@@ -802,8 +846,65 @@ export default function MoviePlayer({
                   <ChevronLeft className="w-6 h-6 text-white" />
                 </button>
               )}
-              <div className="text-white font-medium text-lg truncate">
-                {title} - Tập {normalizeEpisode(selectedEp)}
+              <div className="flex min-w-0 flex-1 justify-between items-center gap-2">
+                <div className="text-white font-medium text-lg truncate">
+                  {title} - Tập {normalizeEpisode(selectedEp)}
+                </div>
+
+                {episodes.length > 0 && (
+                  <Sheet open={isEpSheetOpen} onOpenChange={setIsEpSheetOpen}>
+                    <SheetTrigger asChild>
+                      <button
+                        type="button"
+                        className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs md:text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                        aria-label="Chọn tập"
+                      >
+                        <ListVideo className="size-4" />
+                        <span className="hidden sm:inline">Chọn tập</span>
+                        <ChevronDown className="size-3.5 opacity-70" />
+                      </button>
+                    </SheetTrigger>
+
+                    <SheetContent
+                      side="right"
+                      container={containerRef.current}
+                      className="flex w-full flex-col gap-3 border-zinc-700 bg-zinc-950/95 p-4 text-white backdrop-blur-md sm:max-w-md"
+                    >
+                      <SheetHeader className="pr-8">
+                        <SheetTitle className="truncate text-left text-white">
+                          {title}
+                        </SheetTitle>
+                        <SheetDescription className="text-left text-zinc-400">
+                          {episodes.length} tập · Tập{" "}
+                          {normalizeEpisode(selectedEp)} đang phát
+                        </SheetDescription>
+                      </SheetHeader>
+
+                      <div className="grid flex-1 grid-cols-4 content-start gap-2 overflow-y-auto pr-1 sm:grid-cols-5 md:grid-cols-6 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+                        {episodes.map((ep, idx) => {
+                          const isActive = ep.slug === selectedEpSlug;
+                          return (
+                            <button
+                              key={`${ep.slug}-${idx}`}
+                              ref={isActive ? selectedEpRef : undefined}
+                              type="button"
+                              onClick={() => handleSelectEpisode(ep)}
+                              aria-current={isActive ? "true" : undefined}
+                              className={cn(
+                                "rounded px-1.5 py-2.5 text-xs font-medium transition-colors",
+                                isActive
+                                  ? "bg-primary text-primary-foreground"
+                                  : "bg-white/10 text-white hover:bg-white/20",
+                              )}
+                            >
+                              Tập {normalizeEpisode(ep.name)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </SheetContent>
+                  </Sheet>
+                )}
               </div>
             </div>
           ) : null}
@@ -894,7 +995,10 @@ export default function MoviePlayer({
                 onPointerMove={(e) => {
                   if (e.pointerType !== "mouse") return;
                   const rect = e.currentTarget.getBoundingClientRect();
-                  const percent = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                  const percent = Math.max(
+                    0,
+                    Math.min(100, ((e.clientX - rect.left) / rect.width) * 100),
+                  );
                   const t = (percent / 100) * duration;
                   setHoverPosition(percent);
                   if (!isDragging) {
@@ -922,7 +1026,9 @@ export default function MoviePlayer({
               {previewTime !== null && (
                 <div
                   className="absolute -top-8 bg-black/90 text-white text-xs px-2 py-1 rounded pointer-events-none transform -translate-x-1/2"
-                  style={{ left: `${isDragging ? sliderValue[0] : (hoverPosition ?? 0)}%` }}
+                  style={{
+                    left: `${isDragging ? sliderValue[0] : (hoverPosition ?? 0)}%`,
+                  }}
                 >
                   {formatTime(previewTime)}
                 </div>
