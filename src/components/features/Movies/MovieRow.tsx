@@ -27,55 +27,55 @@ export default function MovieRow({
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Trạng thái kéo ngang (drag) bằng chuột / bút cảm ứng.
-  const dragState = useRef({
-    isDown: false,
-    startX: 0,
-    startScrollLeft: 0,
-    moved: false,
-  });
-  const [isDragging, setIsDragging] = useState(false);
+  // const dragState = useRef({
+  //   isDown: false,
+  //   startX: 0,
+  //   startScrollLeft: 0,
+  //   moved: false,
+  // });
+  // const [isDragging, setIsDragging] = useState(false);
 
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Bỏ qua chuột phải / giữa.
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    const el = scrollRef.current;
-    if (!el) return;
+  // const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+  //   // Bỏ qua chuột phải / giữa.
+  //   if (e.pointerType === "mouse" && e.button !== 0) return;
+  //   const el = scrollRef.current;
+  //   if (!el) return;
 
-    dragState.current = {
-      isDown: true,
-      startX: e.clientX,
-      startScrollLeft: el.scrollLeft,
-      moved: false,
-    };
-    setIsDragging(true);
-  };
+  //   dragState.current = {
+  //     isDown: true,
+  //     startX: e.clientX,
+  //     startScrollLeft: el.scrollLeft,
+  //     moved: false,
+  //   };
+  //   setIsDragging(true);
+  // };
 
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = scrollRef.current;
-    const s = dragState.current;
-    if (!el || !s.isDown) return;
+  // const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  //   const el = scrollRef.current;
+  //   const s = dragState.current;
+  //   if (!el || !s.isDown) return;
 
-    const dx = e.clientX - s.startX;
-    if (Math.abs(dx) > 5) s.moved = true;
-    if (s.moved) el.scrollLeft = s.startScrollLeft - dx;
-  };
+  //   const dx = e.clientX - s.startX;
+  //   if (Math.abs(dx) > 5) s.moved = true;
+  //   if (s.moved) el.scrollLeft = s.startScrollLeft - dx;
+  // };
 
-  const endDrag = () => {
-    if (!dragState.current.isDown) return;
-    dragState.current.isDown = false;
-    setIsDragging(false);
-  };
+  // const endDrag = () => {
+  //   if (!dragState.current.isDown) return;
+  //   dragState.current.isDown = false;
+  //   setIsDragging(false);
+  // };
 
-  // Chặn click vào card nếu người dùng vừa kéo.
-  // Chỉ preventDefault (chặn Link điều hướng), không stopPropagation để
-  // các handler con khác vẫn hoạt động bình thường.
-  const onClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (dragState.current.moved) {
-      e.preventDefault();
-      e.stopPropagation();
-      dragState.current.moved = false;
-    }
-  };
+  // // Chặn click vào card nếu người dùng vừa kéo.
+  // // Chỉ preventDefault (chặn Link điều hướng), không stopPropagation để
+  // // các handler con khác vẫn hoạt động bình thường.
+  // const onClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+  //   if (dragState.current.moved) {
+  //     e.preventDefault();
+  //     e.stopPropagation();
+  //     dragState.current.moved = false;
+  //   }
+  // };
 
   const scroll = (dir: "left" | "right") => {
     if (scrollRef.current) {
@@ -111,15 +111,16 @@ export default function MovieRow({
 
           <div
             ref={scrollRef}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            onPointerLeave={endDrag}
-            onClickCapture={onClickCapture}
-            className={`flex gap-2.5 md:gap-4 overflow-x-auto scrollbar-hide pb-2 select-none touch-pan-y ${
-              isDragging ? "cursor-grabbing" : "cursor-grab"
-            }`}
+            className="flex gap-2.5 md:gap-4 overflow-x-auto scrollbar-hide pb-2"
+            // onPointerDown={onPointerDown}
+            // onPointerMove={onPointerMove}
+            // onPointerUp={endDrag}
+            // onPointerCancel={endDrag}
+            // onPointerLeave={endDrag}
+            // onClickCapture={onClickCapture}
+            // className={`flex gap-2.5 md:gap-4 overflow-x-auto scrollbar-hide pb-2 select-none touch-pan-y ${
+            //   isDragging ? "cursor-grabbing" : "cursor-grab"
+            // }`}
           >
             {loading ? (
               <SkeletonCard
