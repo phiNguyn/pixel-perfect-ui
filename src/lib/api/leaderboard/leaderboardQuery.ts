@@ -6,7 +6,7 @@ import { useAuthStore } from "@/stores/useAuthStore";
 export const useQueryLeaderboard = (
   period: LeaderboardPeriod = "all",
   page = 1,
-  limit = 50,
+  limit = 10,
 ) => {
   return useQuery({
     queryKey: ["leaderboard", period, page, limit],
