@@ -29,6 +29,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AddToCollectionDialog } from "@/components/features/Collections/AddToCollectionDialog";
 import { FavoriteSource } from "@/lib/api/favorites/favoriteInterface";
 import { FavoriteButton } from "@/components/features/Movies/FavoriteButton";
+import { excludedSlugs } from "@/constants/blocked-movies";
 
 // Lazy load MoviePlayer - heavy với hls.js, chỉ cần khi user chọn episode
 const MoviePlayer = dynamic(
@@ -168,6 +169,7 @@ export default function MovieDetail({ id }: { id: string }) {
         source: isPhimApi ? "phimapi" : "ophim",
       });
 
+      if (excludedSlugs.includes(movie.slug)) return;
       // Track to database for trending
       trackMovieView({
         movieId: movie.slug,
