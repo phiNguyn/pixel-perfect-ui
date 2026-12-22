@@ -10,6 +10,7 @@ import WatchMovieLinkSearch from "@/components/features/WatchMovieLink/Search";
 import { useSearchParams } from "next/navigation";
 import { useQueryNguoncGetMovie } from "@/lib/api/nguonc/nguonc.query";
 import { Episode } from "@/lib/api/movies/movieInterface";
+import { normalizeEpisode } from "@/lib/utils";
 
 export default function WatchByLinkClient() {
   const [m3u8Link, setM3u8Link] = useState("");
@@ -24,7 +25,8 @@ export default function WatchByLinkClient() {
   const searchParams = useSearchParams();
   const link = searchParams.get("link");
   const { data: movieData, isLoading } = useQueryNguoncGetMovie(link);
-  const { movie, episodes } = movieData ?? {};
+  const { movie } = movieData ?? {};
+
   const handlePlayM3u8 = () => {
     if (m3u8Link.trim()) {
       setActiveM3u8(m3u8Link.trim());
@@ -46,8 +48,8 @@ export default function WatchByLinkClient() {
     if (playerMode === "m3u8" && episode.link_m3u8) {
       setActiveM3u8(episode.link_m3u8);
       setActiveEmbed("");
-    } else if (playerMode === "embed" && episode.link_embed) {
-      setActiveEmbed(episode.link_embed);
+    } else if (playerMode === "embed" && episode.embed) {
+      setActiveEmbed(episode.embed);
       setActiveM3u8("");
     }
   };
@@ -58,7 +60,7 @@ export default function WatchByLinkClient() {
       </div>
     );
   return (
-    <div className="container mx-auto px-4 py-6 max-w-5xl mt-16">
+    <div className="container mx-auto px-4 py-6 max-w-7xl mt-16">
       <div className="py-4 md:py-0 flex-col md:flex-row flex items-start justify-between gap-2">
         <h1 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
           <Play className="h-6 w-6 text-primary" />
@@ -81,11 +83,11 @@ export default function WatchByLinkClient() {
               className="w-32 h-44 object-cover rounded-md flex-shrink-0"
             />
             <div className="flex-1 min-w-0">
-              <h2 className="text-lg font-semibold text-foreground">
+              <div className="text-lg font-semibold text-foreground">
                 {movie.name}
-              </h2>
+              </div>
               <p className="text-sm text-muted-foreground">
-                {movie.origin_name}
+                {movie.original_name}
               </p>
               <div className="flex flex-wrap gap-2 mt-2 text-xs text-muted-foreground">
                 {movie.quality && (
@@ -109,28 +111,27 @@ export default function WatchByLinkClient() {
                   </span>
                 )}
               </div>
-              {movie.actor && movie.actor.length > 0 && (
+              {movie.casts && movie.casts.length > 0 && (
                 <p className="text-xs text-muted-foreground mt-2">
-                  <span className="font-medium">Diễn viên:</span>{" "}
-                  {movie.actor.join(", ")}
+                  <span className="font-medium">Diễn viên:</span> {movie.casts}
                 </p>
               )}
               {movie.director && movie.director.length > 0 && (
                 <p className="text-xs text-muted-foreground mt-1">
                   <span className="font-medium">Đạo diễn:</span>{" "}
-                  {movie.director.join(", ")}
+                  {movie.director}
                 </p>
               )}
-              {movie.content && (
-                <p className="text-xs text-muted-foreground mt-2 line-clamp-3">
-                  {movie.content}
+              {movie.description && (
+                <p className="text-sm text-muted-foreground mt-2">
+                  {movie.description}
                 </p>
               )}
             </div>
           </div>
 
           {/* Episode list */}
-          {episodes && episodes.length > 0 && (
+          {movie.episodes && movie.episodes.length > 0 && (
             <div className="mt-4">
               {/* Player mode toggle */}
               <div className="flex items-center gap-2 mb-3">
@@ -163,17 +164,17 @@ export default function WatchByLinkClient() {
                 </div>
               </div>
 
-              {episodes.map((server, sIndex) => (
+              {movie.episodes.map((server, sIndex) => (
                 <div key={sIndex} className="mb-3">
                   <p className="text-xs font-medium text-foreground mb-2">
                     {server.server_name}
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {server.server_data.map((episode, eIndex) => {
+                    {server.items.map((episode, eIndex) => {
                       const globalIndex = sIndex * 1000 + eIndex;
                       const isActive = activeEpisode?.index === globalIndex;
                       const hasM3u8 = !!episode.link_m3u8;
-                      const hasEmbed = !!episode.link_embed;
+                      const hasEmbed = !!episode.embed;
                       const isDisabled =
                         playerMode === "m3u8" ? !hasM3u8 : !hasEmbed;
                       return (
@@ -191,7 +192,7 @@ export default function WatchByLinkClient() {
                                 : "bg-muted/50 text-foreground border-border hover:bg-muted"
                           }`}
                         >
-                          {episode.name}
+                          {"Tập " + normalizeEpisode(episode.name)}
                           {!hasM3u8 && !hasEmbed && (
                             <span className="text-[10px] opacity-50">N/A</span>
                           )}
@@ -272,7 +273,6 @@ export default function WatchByLinkClient() {
               allowFullScreen
               allow="autoplay; encrypted-media; picture-in-picture"
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation"
-              referrerPolicy="no-referrer"
             />
           </div>
         )}

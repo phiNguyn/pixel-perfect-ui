@@ -21,7 +21,7 @@ export interface NguoncMovie {
   director: string;
   casts: string;
   year?: number;
-  origin_name: string;
+  origin_nam?: string;
 }
 
 export interface NguoncSearchResponse {
@@ -63,13 +63,13 @@ export interface NguoncMovieDetailResponse {
 
 export class NguoncApi extends BaseApi {
   constructor() {
-    super("https://vsmov.com/api/");
+    super("https://phim.nguonc.com/api/");
   }
   async getMovie(link: string): Promise<any> {
-    return this.get(`phim/${link}`);
+    return this.get(`film/${link}`);
   }
   async searchMovie(value: string) {
-    return this.get(`tim-kiem?keyword=${value}&limit=10`);
+    return this.get(`films/search?keyword=${value}&limit=10`);
   }
 }
 
@@ -80,7 +80,7 @@ export function convertNguoncToMovie(item: NguoncMovie) {
     _id: item.id,
     name: item.name,
     slug: item.slug,
-    origin_name: item.origin_name,
+    original_name: item.original_name,
     alternative_names: [],
 
     type: "movie",
@@ -217,7 +217,7 @@ export function convertNguoncDetailToIMovieDetail(
         name: ep.name,
         slug: ep.slug,
         filename: ep.slug,
-        link_embed: ep.embed,
+        embed: ep.embed,
         link_m3u8: ep.m3u8,
       })),
     })),

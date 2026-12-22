@@ -2,20 +2,21 @@ import { useQuery } from "@tanstack/react-query";
 import {
   nguoncApi,
   convertNguoncToMovie,
-  convertNguoncDetailToIMovieDetail,
-  NguoncSearchResponse,
-  NguoncMovieDetailResponse,
+  // convertNguoncDetailToIMovieDetail,
+  // NguoncSearchResponse,
+  // NguoncMovieDetailResponse,
 } from "./nguonc.api";
-import { Movie, IMovieDetail } from "@/lib/api/movies/movieInterface";
+import {
+  Movie,
+  // IMovieDetail
+} from "@/lib/api/movies/movieInterface";
 
 export const useQueryNguoncSearchMovie = (q: string) => {
   return useQuery<{ items: Movie[] }>({
     queryKey: ["nguonc-search", q],
     enabled: !!q,
     queryFn: async () => {
-      const data = (await nguoncApi.searchMovie(
-        q as string,
-      )) as NguoncSearchResponse;
+      const data = (await nguoncApi.searchMovie(q as string)) as any;
       return {
         items: data.items.map(convertNguoncToMovie),
       };
