@@ -15,19 +15,19 @@ export default function MovieDetailSkeleton() {
       </div> */}
 
       {/* Hero backdrop skeleton */}
-      <div className="relative w-full h-[320px] md:h-[calc(100vh-80px)]">
+      <div className="relative w-full h-[calc(56.25vw+64px)] md:h-[calc(100vh-128px)]">
         <Skeleton className="w-full h-full rounded-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent" />
       </div>
 
-      <div className="max-w-[1400px] mx-auto px-4 -mt-48 relative z-10">
+      <div className="max-w-[1400px] 2xl:max-w-screen-2xl mx-auto px-4 -mt-96 relative z-10">
         <div className="flex flex-col lg:flex-row gap-8">
           <div className="flex-1">
             {/* Movie header */}
             <div className="flex mt-28 md:mt-0 flex-col md:flex-row gap-3 md:gap-5 mb-6">
               <div className="w-100 flex items-center justify-center">
-                <Skeleton className="w-[120px] md:w-[150px] aspect-[2/3] rounded-lg" />
+                <Skeleton className="w-[130px] md:w-[280px] aspect-[2/3] rounded-lg" />
               </div>
               <div className="flex flex-col justify-end flex-1">
                 {/* Action buttons */}
@@ -119,7 +119,7 @@ export default function MovieDetailSkeleton() {
           </div>
 
           {/* Sidebar */}
-          <aside className="lg:w-[300px] flex-shrink-0 hidden md:block">
+          <aside className="lg:w-[300px] 2xl:max-w-[420px] flex-shrink-0 hidden md:block">
             <Skeleton className="h-5 w-40 mb-4" />
             <div className="space-y-3">
               {Array.from({ length: 8 }).map((_, i) => (

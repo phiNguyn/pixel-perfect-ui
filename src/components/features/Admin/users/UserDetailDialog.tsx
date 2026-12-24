@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight,
   History,
+  RotateCcw,
   Shield,
   ShieldCheck,
   Trash2,
@@ -44,12 +45,16 @@ export const UserDetailDialog = ({
   const [history, setHistory] = useState<WatchHistoryItem[]>([]);
   const accessToken = useAuthStore.getState().tokens?.accessToken || "";
 
-  const { queryResult, setPage } = useQueryResult();
+  const { queryResult, setPage } = useQueryResult({ limit: 20 });
+
   const {
     data: historyData,
     isLoading,
     refetch,
-  } = useAdminQueryWatchHistory(accessToken, user?._id || "", queryResult);
+  } = useAdminQueryWatchHistory(accessToken, user?._id || "", {
+    ...queryResult,
+    limit: 20,
+  });
   useEffect(() => {
     if (user) {
       setActiveTab("info");
@@ -59,16 +64,16 @@ export const UserDetailDialog = ({
 
   const handleTabChange = (tab: UserDetailTab) => {
     setActiveTab(tab);
-    if (tab === "history" && history.length === 0) {
-      refetch();
-    }
+    // if (tab === "history" && history.length === 0) {
+    //   refetch();
+    // }
   };
 
   if (!user) return null;
 
   return (
     <Dialog open={!!user} onOpenChange={() => onClose()}>
-      <DialogContent className="max-w-4xl min-h-screen max-h-dvh overflow-y-auto flex flex-col">
+      <DialogContent className="max-w-4xl max-h-[90dvh] overflow-y-auto flex flex-col">
         <DialogHeader className="flex-shrink-0">
           <div className="flex items-center justify-between">
             <DialogTitle>Chi tiết người dùng</DialogTitle>
@@ -266,6 +271,15 @@ export const UserDetailDialog = ({
               ) : (
                 <>
                   <div className="space-y-2">
+                    <div className="w-full flex justify-end">
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        onClick={() => refetch()}
+                      >
+                        <RotateCcw />
+                      </Button>
+                    </div>
                     {historyData?.data?.map((item) => (
                       <div
                         key={item._id}
@@ -284,7 +298,7 @@ export const UserDetailDialog = ({
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <p className="font-medium text-sm truncate">
+                              <p className="max-w-[160px] md:w-auto font-medium text-sm">
                                 {item.movieTitle || "Không có tiêu đề"}
                               </p>
                               <p className="text-xs text-muted-foreground">

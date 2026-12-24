@@ -139,7 +139,7 @@ export default function TrendingMovies({
 
   if (isLoading) {
     return (
-      <aside className="lg:w-[300px] flex-shrink-0 hidden md:block">
+      <aside className="md:w-[300px] 2xl:w-[420px] flex-shrink-0 hidden md:block">
         <h3 className="text-base font-semibold text-foreground mb-4 flex items-center gap-2">
           {title}
         </h3>
@@ -153,7 +153,7 @@ export default function TrendingMovies({
   }
 
   return (
-    <aside className="lg:w-[300px] flex-shrink-0 hidden md:block sticky top-[80px] self-start">
+    <aside className="md:w-[300px] 2xl:w-[420px] flex-shrink-0 hidden md:block sticky top-[80px] self-start">
       <h3 className="text-base font-semibold text-foreground mb-4 flex items-center gap-2">
         {title}
       </h3>

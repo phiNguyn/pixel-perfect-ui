@@ -27,7 +27,7 @@ export default function StreakBadgeButton({
       aria-label="Chuỗi ghé thăm"
       onClick={() => setOpen(true)}
       className={cn(
-        "group relative flex items-center gap-1 rounded-full px-2 py-1.5 transition-colors hover:bg-orange-500/10",
+        "group relative flex items-center gap-1 rounded-full px-2 py-1.5 transition-colors bg-orange-500/10",
         className,
       )}
     >

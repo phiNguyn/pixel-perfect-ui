@@ -13,7 +13,7 @@ import {
   useQueryWatchCalendarMonth,
 } from "@/lib/api/watchCalendar/watchCalendarQuery";
 import { formatWatchHours } from "@/lib/utils/watchTime";
-import { cn } from "@/lib/utils";
+import { cn, formatHoursToHMS } from "@/lib/utils";
 import {
   StatsBarChart,
   StatsAreaChart,
@@ -234,11 +234,13 @@ export default function WatchCalendarClient() {
                     Thời gian xem theo ngày
                   </h3>
                 </div>
-                <div className="h-40">
+                <div className="h-56">
                   <StatsBarChart
                     data={dailyChartData}
                     color="primary"
-                    valueFormatter={(v) => `${v.toFixed(1)}h`}
+                    valueFormatter={(v) =>
+                      formatHoursToHMS(v, { style: "compact" })
+                    }
                   />
                 </div>
               </div>
@@ -249,11 +251,13 @@ export default function WatchCalendarClient() {
                   <TrendingUp className="h-4 w-4 text-primary" />
                   <h3 className="text-sm font-medium">Xu hướng theo tuần</h3>
                 </div>
-                <div className="h-40">
+                <div className="h-56">
                   <StatsAreaChart
                     data={weeklyTrendData}
                     color="primary"
-                    valueFormatter={(v) => `${v.toFixed(1)}h`}
+                    valueFormatter={(v) =>
+                      formatHoursToHMS(v, { style: "compact" })
+                    }
                   />
                 </div>
               </div>

@@ -334,13 +334,13 @@ export default function MovieDetail({ id }: { id: string }) {
           />
         </div>
 
-        <div className="max-w-[1400px] mx-auto px-4 -mt-52 md:-mt-56 relative z-10">
+        <div className="max-w-[1400px] 2xl:max-w-screen-2xl mx-auto px-4 -mt-52 md:-mt-96 relative z-10">
           <div className="flex flex-col lg:flex-row gap-8">
             <div className="flex-1">
               {/* Movie header */}
               <div className="flex mt-20 md:mt-0 flex-col md:flex-row gap-5 md:gap-7 mb-8">
                 <div className="flex items-center md:items-end justify-center md:justify-start">
-                  <div className="w-[130px] md:w-[170px] aspect-[2/3] rounded-2xl overflow-hidden ring-2 ring-primary/30 shadow-2xl shadow-primary/20 flex-shrink-0 relative">
+                  <div className="w-[130px] md:w-[280px] aspect-[2/3] rounded-2xl overflow-hidden ring-2 ring-primary/30 shadow-2xl shadow-primary/20 flex-shrink-0 relative">
                     <MovieImage
                       movie={movie}
                       source={isPhimApi ? "phimapi" : "ophim"}
@@ -657,7 +657,7 @@ export default function MovieDetail({ id }: { id: string }) {
               </div>
 
               {/* Comments */}
-              <div className="mb-8">
+              {/* <div className="mb-8">
                 <div className="flex items-center gap-3 mb-4">
                   <h3 className="text-base font-semibold text-foreground">
                     💬 Bình luận ({commentCount})
@@ -667,7 +667,7 @@ export default function MovieDetail({ id }: { id: string }) {
                   movieSlug={movie.slug}
                   onCommentCountChange={setCommentCount}
                 />
-              </div>
+              </div> */}
 
               {/* Recommendations */}
             </div>

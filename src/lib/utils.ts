@@ -25,3 +25,32 @@ export const parseEpisodeNumber = (input: string | number): number => {
   const match = String(input).match(/\d+/);
   return match ? parseInt(match[0], 10) : 0;
 };
+
+export function formatHoursToHMS(
+  hours: number,
+  options?: { style?: "compact" | "clock"; showZeroHours?: boolean },
+): string {
+  const { style = "compact", showZeroHours = false } = options ?? {};
+
+  if (!Number.isFinite(hours) || hours <= 0) {
+    return style === "clock" ? "00:00:00" : "0s";
+  }
+
+  const totalSeconds = Math.round(hours * 3600);
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+
+  if (style === "clock") {
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return h > 0 || showZeroHours
+      ? `${pad(h)}:${pad(m)}:${pad(s)}`
+      : `${pad(m)}:${pad(s)}`;
+  }
+
+  const parts: string[] = [];
+  if (h > 0) parts.push(`${h}h`);
+  if (m > 0 || h > 0) parts.push(`${m}m`);
+  parts.push(`${s}s`);
+  return parts.join(" ");
+}
