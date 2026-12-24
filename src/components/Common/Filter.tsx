@@ -112,7 +112,7 @@ const FilterChipRow: FC<FilterChipRowProps> = ({
   isActive,
 }) => (
   <div className="flex flex-col gap-2">
-    <h3 className="text-sm font-semibold text-foreground">{label}</h3>
+    <div className="text-sm font-semibold text-foreground">{label}</div>
     <div className="flex flex-wrap gap-2">
       {isLoading ? (
         <SkeletonGroup />

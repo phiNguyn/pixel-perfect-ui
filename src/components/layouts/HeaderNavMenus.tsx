@@ -79,16 +79,18 @@ export function HeaderNavMenus({
               </div>
             ) : (
               <div className="grid grid-cols-4 gap-1 p-2 w-[480px]">
-                {countries?.map((c) => (
-                  <NavigationMenuLink key={c.slug} asChild>
-                    <Link
-                      href={`/quoc-gia/${c.slug}`}
-                      className={`cursor-pointer text-sm px-2 py-1.5 rounded text-left ${c.slug === slug ? "bg-accent text-accent-foreground" : "hover:bg-accent"}`}
-                    >
-                      {c.name}
-                    </Link>
-                  </NavigationMenuLink>
-                ))}
+                {countries
+                  .sort((a, b) => a.name.localeCompare(b.name))
+                  .map((c) => (
+                    <NavigationMenuLink key={c.slug} asChild>
+                      <Link
+                        href={`/quoc-gia/${c.slug}`}
+                        className={`cursor-pointer text-sm px-2 py-1.5 rounded text-left ${c.slug === slug ? "bg-accent text-accent-foreground" : "hover:bg-accent"}`}
+                      >
+                        {c.name}
+                      </Link>
+                    </NavigationMenuLink>
+                  ))}
               </div>
             )}
           </NavigationMenuContent>

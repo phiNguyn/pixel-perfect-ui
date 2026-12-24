@@ -87,7 +87,7 @@ export default function MovieCard({
         </div>
         <div className="absolute top-2 left-2 flex gap-1">
           {movie.quality && (
-            <span className="bg-primary text-primary-foreground text-[10px] font-bold px-1 py-0.5 rounded">
+            <span className="bg-primary text-primary-foreground text-[10px]  font-bold px-1 py-0.5 md:px-1.5 md:py-1 rounded">
               {movie.quality}
             </span>
           )}
@@ -101,7 +101,7 @@ export default function MovieCard({
             movie.last_episodes.slice(0, 2).map((ep, idx) => (
               <span
                 key={idx}
-                className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] font-medium px-1.5 py-0.5 rounded"
+                className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] md:text-xs font-medium px-1.5 py-0.5 rounded"
               >
                 {getEpisodeBadge(ep.server_name, ep.name)}
               </span>

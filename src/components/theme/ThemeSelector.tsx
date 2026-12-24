@@ -8,6 +8,7 @@ import {
 } from "../ui/dropdown-menu";
 import { THEMES } from "./ThemeProvider";
 import { useTheme as useNextThemes } from "next-themes";
+import { Button } from "../ui/button";
 
 export function ThemeSelector() {
   const { theme, setTheme } = useNextThemes();
@@ -29,10 +30,14 @@ export function ThemeSelector() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="p-2 text-muted-foreground hover:text-foreground transition-colors relative group">
+        <Button
+          size="icon"
+          variant="secondary"
+          className="p-2 text-muted-foreground hover:text-foreground transition-colors relative group rounded-full border"
+        >
           <Palette className="w-5 h-5" />
           <span className="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full" />
-        </button>
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="p-3 w-[340px] md:w-auto">
         {/* <div className="mb-2">

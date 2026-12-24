@@ -130,12 +130,14 @@ export default function NotificationBell({ className }: NotificationBellProps) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button
+        <Button
           type="button"
+          size="icon"
+          variant="secondary"
           aria-label="Thông báo"
           name="notification"
           className={cn(
-            "relative p-2 text-muted-foreground transition-colors hover:text-foreground",
+            "relative p-2 text-muted-foreground transition-colors hover:text-foreground rounded-full border",
             className,
           )}
         >
@@ -145,11 +147,11 @@ export default function NotificationBell({ className }: NotificationBellProps) {
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(100vw-2rem,380px)] p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
-          <h3 className="text-sm font-semibold">Thông báo</h3>
+          <div className="text-sm font-semibold">Thông báo</div>
           {unreadCount > 0 && (
             <Button
               variant="ghost"

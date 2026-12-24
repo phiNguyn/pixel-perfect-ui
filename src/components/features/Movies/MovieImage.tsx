@@ -58,7 +58,7 @@ export default function MovieImage({
           "w-full h-full object-cover transition-all duration-500",
           variant === "portrait" && "group-hover:scale-110",
           loaded ? "opacity-100" : "opacity-0",
-          className
+          className,
         )}
         loading="lazy"
         decoding="async"
