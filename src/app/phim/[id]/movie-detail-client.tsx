@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { Bookmark, Play, Share2, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { useEffect, useMemo, useState, useRef } from "react";
+import { useEffect, useMemo, useState, useRef, Fragment } from "react";
 import { useQueryMovie, useQueryPhimApi } from "@/lib/api/movies/movieQuery";
 import {
   Episode,
@@ -18,7 +18,6 @@ import { Modal } from "@/components/Common/Modal";
 import MovieDetailSkeleton from "@/components/features/Movies/Skeletons/MovieDetailSkeleton";
 import MovieNotFound from "@/components/features/Movies/MovieNotFound";
 import EpisodeList from "@/components/features/Movies/EpisodeList";
-import { CommentComponent } from "@/components/features/Movies/Comment";
 import MovieRecommendations from "@/components/features/Movies/MovieRecommendations";
 import TrendingMovies from "@/components/features/Movies/TrendingMovies";
 import { analytics } from "@/lib/analytics";
@@ -30,6 +29,8 @@ import { AddToCollectionDialog } from "@/components/features/Collections/AddToCo
 import { FavoriteSource } from "@/lib/api/favorites/favoriteInterface";
 import { FavoriteButton } from "@/components/features/Movies/FavoriteButton";
 import { excludedSlugs } from "@/constants/blocked-movies";
+import Link from "next/link";
+import DetailRow from "@/components/Common/DetailRow";
 
 // Lazy load MoviePlayer - heavy với hls.js, chỉ cần khi user chọn episode
 const MoviePlayer = dynamic(
@@ -399,12 +400,13 @@ export default function MovieDetail({ id }: { id: string }) {
 
                   <div className="flex flex-wrap items-center gap-2">
                     {movie.category.map((item, idx) => (
-                      <span
+                      <Link
+                        href={`/the-loai/${item.slug}`}
                         key={item.slug + idx}
                         className="px-3 py-1 rounded-full border border-border/60 bg-background/40 backdrop-blur-md text-[11px] font-semibold text-foreground/80 hover:border-primary/50 hover:text-primary transition-colors"
                       >
                         {item.name}
-                      </span>
+                      </Link>
                     ))}
                   </div>
 
@@ -648,11 +650,17 @@ export default function MovieDetail({ id }: { id: string }) {
               <div className="mb-8 space-y-2 text-sm">
                 <DetailRow
                   label="Thể loại"
-                  value={movie.category.map((item) => item.name).join(", ")}
+                  link={movie.category.map((item) => ({
+                    name: item.name,
+                    slug: `/the-loai/${item.slug}`,
+                  }))}
                 />
                 <DetailRow
                   label="Quốc gia"
-                  value={movie.country.map((item) => item.name).join(", ")}
+                  link={movie.country.map((item) => ({
+                    name: item.name,
+                    slug: `/quoc-gia/${item.slug}`,
+                  }))}
                 />
               </div>
 
@@ -682,31 +690,5 @@ export default function MovieDetail({ id }: { id: string }) {
         </div>
       </div>
     </>
-  );
-}
-
-function DetailRow({
-  label,
-  value,
-  isHtml = false,
-}: {
-  label: string;
-  value: string[] | string;
-  isHtml?: boolean;
-}) {
-  return (
-    <div className="flex gap-2">
-      <span className="text-muted-foreground whitespace-nowrap min-w-[80px]">
-        {label}:
-      </span>
-      {isHtml ? (
-        <span
-          dangerouslySetInnerHTML={{ __html: value }}
-          className="text-foreground/90"
-        />
-      ) : (
-        <span className="text-foreground/90">{value}</span>
-      )}
-    </div>
   );
 }
