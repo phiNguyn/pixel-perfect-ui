@@ -95,6 +95,7 @@ function TrendingItem({ movie, rank }: { movie: TrendingMovie; rank: number }) {
 
   return (
     <Link
+      prefetch={false}
       href={`/phim/${movie.movieId}?source=${movie.source || "ophim"}`}
       className="flex items-center gap-3 group cursor-pointer"
     >

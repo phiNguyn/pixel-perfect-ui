@@ -122,6 +122,7 @@ export default function MoviePreview({
             {/* Action buttons */}
             <div className="flex items-center gap-2 pt-1">
               <Link
+                prefetch={false}
                 href={`/phim/${movie.slug}?source=${source}`}
                 className={cn(
                   "flex items-center justify-center gap-1.5 flex-1",

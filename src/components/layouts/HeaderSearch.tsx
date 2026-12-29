@@ -83,6 +83,7 @@ export function HeaderSearch({
                 ))}
                 <Button variant="default" className="w-full" asChild>
                   <Link
+                    prefetch={false}
                     href={`/search?q=${encodeURIComponent(debouncedSearch)}&page=1`}
                     onClick={() => {
                       onSearchChange("");

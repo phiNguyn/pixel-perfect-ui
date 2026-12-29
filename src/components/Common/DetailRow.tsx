@@ -26,7 +26,9 @@ const DetailRow = ({
         <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-foreground/90">
           {link.map((item, index) => (
             <div key={item.slug}>
-              <Link href={item.slug}>{item.name}</Link>
+              <Link prefetch={false} href={item.slug}>
+                {item.name}
+              </Link>
               {index < link.length - 1 && <span>,</span>}
             </div>
           ))}

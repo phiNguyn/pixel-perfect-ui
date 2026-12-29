@@ -66,6 +66,7 @@ export default function MobileBrowseSheet({
                 ?.filter((cat) => cat.slug !== "phim-18")
                 .map((cat) => (
                   <Link
+                    prefetch={false}
                     href={`/the-loai/${cat.slug}`}
                     key={cat._id}
                     onClick={() => onOpenChange(false)}
@@ -90,6 +91,7 @@ export default function MobileBrowseSheet({
             ) : (
               countries?.map((c) => (
                 <Link
+                  prefetch={false}
                   href={`/quoc-gia/${c.slug}`}
                   key={c.slug}
                   onClick={() => onOpenChange(false)}
@@ -113,6 +115,7 @@ export default function MobileBrowseSheet({
               const Icon = cat.icon;
               return (
                 <Link
+                  prefetch={false}
                   href={`/danh-sach/${cat.key}`}
                   key={cat.key}
                   onClick={() => onOpenChange(false)}

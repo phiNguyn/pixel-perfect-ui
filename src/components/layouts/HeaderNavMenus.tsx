@@ -52,6 +52,7 @@ export function HeaderNavMenus({
                   .map((cat) => (
                     <NavigationMenuLink key={cat.slug} asChild>
                       <Link
+                        prefetch={false}
                         href={`/the-loai/${cat.slug}`}
                         className={`cursor-pointer text-sm px-2 py-1.5 rounded text-left ${cat.slug === slug ? "bg-accent text-accent-foreground" : "hover:bg-accent"}`}
                       >
@@ -84,6 +85,7 @@ export function HeaderNavMenus({
                   .map((c) => (
                     <NavigationMenuLink key={c.slug} asChild>
                       <Link
+                        prefetch={false}
                         href={`/quoc-gia/${c.slug}`}
                         className={`cursor-pointer text-sm px-2 py-1.5 rounded text-left ${c.slug === slug ? "bg-accent text-accent-foreground" : "hover:bg-accent"}`}
                       >
@@ -111,6 +113,7 @@ export function HeaderNavMenus({
                 return (
                   <NavigationMenuLink key={c.key} asChild>
                     <Link
+                      prefetch={false}
                       href={`/danh-sach/${c.key}`}
                       className={`cursor-pointer text-sm px-2 py-1.5 rounded text-left flex items-center gap-2 ${c.key === slug ? "bg-accent text-accent-foreground" : "hover:bg-accent"}`}
                     >

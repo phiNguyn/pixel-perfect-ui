@@ -64,6 +64,7 @@ export default function MobileSearchSheet({
                   ))}
                 <Button variant="default" className="w-full mt-1" asChild>
                   <Link
+                    prefetch={false}
                     href={`/search?q=${encodeURIComponent(debouncedSearch)}&page=1`}
                     onClick={closeSearch}
                   >
