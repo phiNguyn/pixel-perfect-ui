@@ -434,11 +434,7 @@ export default function HeroBanner() {
 
                 <div className="flex items-center gap-3 pt-2">
                   <Button
-                    onClick={() =>
-                      router.push(
-                        `/phim/${activeMovie.movieId}?source=${activeMovie.source}`,
-                      )
-                    }
+                    onClick={() => router.push(`/phim/${activeMovie.movieId}`)}
                     className="rounded-2xl gap-2 bg-gradient-to-r from-primary to-primary/85 hover:from-primary hover:to-primary text-primary-foreground px-4 py-6 text-base font-bold shadow-2xl shadow-primary/30 hover:scale-[1.03] transition-transform"
                   >
                     <Play className="size-5 fill-current" />

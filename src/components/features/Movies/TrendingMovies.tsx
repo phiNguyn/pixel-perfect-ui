@@ -96,7 +96,7 @@ function TrendingItem({ movie, rank }: { movie: TrendingMovie; rank: number }) {
   return (
     <Link
       prefetch={false}
-      href={`/phim/${movie.movieId}?source=${movie.source || "ophim"}`}
+      href={`/phim/${movie.movieId}`}
       className="flex items-center gap-3 group cursor-pointer"
     >
       <span
@@ -110,7 +110,7 @@ function TrendingItem({ movie, rank }: { movie: TrendingMovie; rank: number }) {
       <TrendingPosterImage src={imageUrl} alt={movie.movieTitle || "Movie"} />
 
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-medium text-foreground line-clamp-2 group-hover:text-primary transition-colors">
+        <p className="text-sm font-medium text-foreground line-clamp-2 group-hover:text-primary transition-colors">
           {movie.movieTitle || movie.movieId}
         </p>
         <p className="text-[10px] text-muted-foreground mt-0.5">

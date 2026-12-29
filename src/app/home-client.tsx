@@ -28,9 +28,9 @@ export default function HomeClient() {
           slug="quoc-gia/han-quoc"
         />
         <LazyMovieRow
-          title="Phim Nhật Bản mới"
-          cacheKey="quoc-gia/nhat-ban"
-          slug="quoc-gia/nhat-ban"
+          title="Phim Mỹ Mới"
+          cacheKey="quoc-gia/my"
+          slug="quoc-gia/my"
         />
         <LazyMovieRow
           title="Phim Mỹ, Âu Mới"

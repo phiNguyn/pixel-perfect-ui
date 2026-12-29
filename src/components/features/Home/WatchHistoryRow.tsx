@@ -26,16 +26,18 @@ export default function WatchHistoryRow() {
       <div className="flex items-center justify-between mb-3 px-0 md:px-4 max-w-[1560px] mx-auto">
         <div className="flex items-center gap-2">
           <History className="w-4 h-4 text-primary" />
-          <h2 className="text-base md:text-lg font-semibold text-foreground">
+          <div className="text-base md:text-lg font-semibold text-foreground">
             Xem gần đây
-          </h2>
+          </div>
           <span className="text-xs text-muted-foreground">
             ({watchHistory.length})
           </span>
         </div>
         {watchHistory.length > 0 && (
           <Link href={"/watch-histories"} className="flex items-center gap-1">
-            Lịch sử xem <ChevronRight className="w-3.5 h-3.5" />
+            <Button variant="secondary">
+              Lịch sử xem <ChevronRight className="w-3.5 h-3.5" />
+            </Button>
           </Link>
         )}
       </div>
@@ -87,8 +89,8 @@ function WatchHistoryCard({
           onRemove(item.slug);
         }}
         size="icon"
-        variant="outline"
-        className="absolute top-1.5 size-10 right-1.5 z-20 bg-gray-500/90   flex items-center justify-center shadow-md "
+        variant="secondary"
+        className="absolute top-1.5 size-8 right-1.5 z-20 flex items-center justify-center shadow-md "
       >
         <X className="w-3 h-3" />
       </Button>

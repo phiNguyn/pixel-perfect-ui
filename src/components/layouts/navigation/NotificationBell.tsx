@@ -178,7 +178,7 @@ export default function NotificationBell({ className }: NotificationBellProps) {
             </p>
           </div>
         ) : (
-          <ScrollArea className="max-h-[360px]">
+          <ScrollArea className="max-h-[360px] overflow-auto">
             <div className="divide-y">
               {notifications.map((item) => (
                 <NotificationRow

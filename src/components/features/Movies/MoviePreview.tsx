@@ -106,7 +106,7 @@ export default function MoviePreview({
 
             {/* Categories */}
             {categories.length > 0 && (
-              <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
+              <div className="flex items-center gap-1 text-xs text-muted-foreground">
                 <Film className="w-3 h-3" />
                 <span className="truncate">{categories.join(", ")}</span>
               </div>
@@ -114,7 +114,7 @@ export default function MoviePreview({
 
             {/* Countries */}
             {countries && (
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Quốc gia: {countries}
               </p>
             )}

@@ -6,6 +6,7 @@ import MovieCard from "./MovieCard";
 import { Movie } from "@/lib/api/movies/movieInterface";
 import Link from "next/link";
 import { SkeletonCard } from "./Skeletons/SkeletonCard";
+import { Button } from "@/components/ui/button";
 
 interface MovieRowProps {
   title: string;
@@ -89,14 +90,20 @@ export default function MovieRow({
       <section className="py-4">
         <div className="max-w-[1560px] mx-auto px-0 md:px-4">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-lg font-semibold text-foreground tracking-tight">
+            <div className="text-base md:text-lg font-semibold text-foreground tracking-tight">
               {title}
-            </h2>
+            </div>
             <Link
               href={`/${type}/${type_list}`}
-              className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors font-medium"
+              className="flex items-center gap-1 text-base text-primary hover:text-primary/80 transition-colors font-medium"
             >
-              Xem thêm <ChevronRight className="w-3.5 h-3.5" />
+              <Button
+                size="sm"
+                variant="secondary"
+                className="rounded-lg text-xs md:text-base"
+              >
+                Xem toàn bộ <ChevronRight className="w-3.5 h-3.5" />
+              </Button>
             </Link>
           </div>
         </div>

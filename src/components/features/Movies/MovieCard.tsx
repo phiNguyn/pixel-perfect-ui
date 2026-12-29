@@ -85,13 +85,13 @@ export default function MovieCard({
             </svg>
           </div>
         </div>
-        <div className="absolute top-2 left-2 flex gap-1">
+        {/* <div className="absolute top-2 left-2 flex gap-1">
           {movie.quality && (
             <span className="bg-primary text-primary-foreground text-[10px]  font-bold px-1 py-0.5 md:px-1.5 md:py-1 rounded">
               {movie.quality}
             </span>
           )}
-        </div>
+        </div> */}
         <div className="absolute top-2 right-2 flex flex-col gap-1">
           {movie.episode_current === "Trailer" ? (
             <span className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] font-medium px-1.5 py-0.5 rounded">
@@ -108,14 +108,14 @@ export default function MovieCard({
             ))
           )}
         </div>
-        <div className="absolute bottom-0 left-0 right-0 p-2">
+        <div className="absolute top-0 p-2">
           <div className="w-fit flex items-center gap-1 text-yellow-400 text-[10px] bg-background/30 backdrop-blur-sm px-1.5 py-0.5 rounded">
             <Star className="w-2.5 h-2.5 fill-current" />
             <span>{movie?.tmdb?.vote_average}</span>
           </div>
         </div>
       </div>
-      <div className="mt-2 text-xs md:text-sm font-medium text-foreground line-clamp-1 leading-snug">
+      <div className="mt-2 text-xs md:text-sm font-bold text-foreground line-clamp-1 leading-snug">
         {movie.name}
       </div>
       <div className="text-[10px] md:text-xs text-muted-foreground line-clamp-1 leading-snug">
@@ -129,7 +129,7 @@ export default function MovieCard({
 
   return (
     <Link
-      href={`/phim/${movie.slug}?source=${source}`}
+      href={`/phim/${movie.slug}`}
       onClick={handleClick}
       draggable={false}
       prefetch={false}

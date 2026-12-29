@@ -7,10 +7,10 @@ import {
   Clock,
   History,
   Trash2,
-  Film,
-  SearchX,
   TrendingUp,
   Calendar,
+  Grid,
+  List,
 } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -194,7 +194,7 @@ export default function WatchHistoriesClient() {
 
   if (watchHistory.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-8 mt-16">
+      <div className="max-w-screen-2xl mx-auto px-4 py-8 mt-16">
         <div className="mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
             Lịch sử xem
@@ -220,7 +220,7 @@ export default function WatchHistoriesClient() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 mt-16">
+    <div className="max-w-[1400px] 2xl:max-w-screen-2xl mx-auto px-4 py-8 mt-16">
       <LoginBenefitsCard
         storageKey="watch-histories-benefits"
         className="mb-6"
@@ -228,7 +228,7 @@ export default function WatchHistoriesClient() {
       />
 
       {/* Watch History Charts */}
-      <WatchHistoryCharts history={watchHistory} />
+      {/* <WatchHistoryCharts history={watchHistory} /> */}
 
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -242,27 +242,23 @@ export default function WatchHistoriesClient() {
 
         <div className="flex items-center gap-2">
           {/* View mode toggle */}
-          <div className="hidden sm:flex items-center bg-muted rounded-lg p-1">
-            <button
+          <div className="hidden sm:flex items-center bg-muted rounded-lg p-1 gap-x-2">
+            <Button
+              size="icon"
               onClick={() => setViewMode("grid")}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                viewMode === "grid"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
+              variant={viewMode === "grid" ? "default" : "outline"}
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors`}
             >
-              Grid
-            </button>
-            <button
+              <Grid />
+            </Button>
+            <Button
+              variant={viewMode === "list" ? "default" : "outline"}
+              size="icon"
               onClick={() => setViewMode("list")}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                viewMode === "list"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors`}
             >
-              List
-            </button>
+              <List />
+            </Button>
           </div>
 
           {/* Clear all button */}
@@ -320,7 +316,7 @@ export default function WatchHistoriesClient() {
               <div className="col-span-2 md:col-span-2">Hành động</div>
             </div>
           </div>
-          <ScrollArea>
+          <ScrollArea className="max-h-96 overflow-auto ">
             <div className="divide-y divide-border/50">
               <AnimatePresence>
                 {sortedHistory.map((item) => (
@@ -375,7 +371,7 @@ export function WatchHistoryGridCard({
             }}
             size="icon"
             variant="outline"
-            className="absolute top-1.5 right-1.5 z-20 size-8 bg-gray-500/90 flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-opacity"
+            className="absolute top-1.5 right-1.5 z-20 size-8 bg-gray-500/90 flex items-center justify-center shadow-md"
           >
             <X className="w-3 h-3" />
           </Button>
