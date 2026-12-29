@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import { viewLogApi } from "@/lib/api/viewLog/viewLogApi";
 import { ViewAction, ViewSource } from "@/lib/api/viewLog/viewLogInterface";
+import { excludedSlugs } from "@/constants/blocked-movies";
 
 interface TrackViewOptions {
   movieId: string;
@@ -54,6 +55,8 @@ export function useTrackMovieView(): UseTrackMovieViewReturn {
 export function trackMovieView(options: TrackViewOptions): void {
   const { movieId, source = "ophim", action = "view", episodeSlug, episodeName } = options;
 
+  if (excludedSlugs.includes(movieId)) return;
+  
   viewLogApi.logView({
     movieId,
     action,
