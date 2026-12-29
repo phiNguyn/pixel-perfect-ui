@@ -29,6 +29,9 @@ export const excludedSlugs = [
   "lach-luat-phan-5",
   "lach-luat-phan-6",
   "lach-luat-phan-7",
+  "hoi-ba-tam-co-nang-lam-chuyen-phan-2",
+  "hoi-ba-tam-co-nang-lam-chuyen-phan-3",
+  "dao-bep-va-ot-sung-xanh-phan-2",
 ];
 /** Kiểm tra 1 slug có nằm trong danh sách bị ẩn hay không */
 export function isBlockedMovie(slug?: string | null): boolean {
