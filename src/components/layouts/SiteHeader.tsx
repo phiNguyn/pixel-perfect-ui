@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowLeft, User } from "lucide-react";
+import { ArrowLeft, ChevronLeft, User } from "lucide-react";
 import { useQueryCategories } from "@/lib/api/categories/categorieQuery";
 import {
   useQueryMovies,
@@ -116,28 +116,31 @@ export default function SiteHeader() {
       >
         <div className="max-w-[1400px] mx-auto px-4">
           <div className="flex items-center justify-between h-14">
-            <div className="flex items-center gap-4 md:gap-6">
-              <AnimatePresence mode="wait">
-                {shouldShowBackButton && (
-                  <motion.div
-                    initial={{ opacity: 0, x: -20, scale: 0.8 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: -20, scale: 0.8 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                  >
-                    <Button
-                      size="icon"
-                      onClick={() => router.back()}
-                      aria-label="Quay lại"
-                      className="rounded-full"
+            <div className="flex items-center gap-4">
+              <div className="flex gap-2">
+                <AnimatePresence mode="wait">
+                  {shouldShowBackButton && (
+                    <motion.div
+                      initial={{ opacity: 0, x: -20, scale: 0.8 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      exit={{ opacity: 0, x: -20, scale: 0.8 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
                     >
-                      <ArrowLeft className="w-5 h-5" />
-                    </Button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        onClick={() => router.back()}
+                        aria-label="Quay lại"
+                        className="rounded-full border-2"
+                      >
+                        <ChevronLeft />
+                      </Button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
-              <AvatarComponent />
+                <AvatarComponent />
+              </div>
 
               <div className="hidden md:flex items-center gap-2.5">
                 <HeaderNavMenus

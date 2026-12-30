@@ -94,6 +94,7 @@ export default function MovieRow({
               {title}
             </div>
             <Link
+              prefetch={false}
               href={`/${type}/${type_list}`}
               className="flex items-center gap-1 text-base text-primary hover:text-primary/80 transition-colors font-medium"
             >

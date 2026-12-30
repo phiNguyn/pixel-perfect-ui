@@ -21,7 +21,7 @@ const BreadCrumb = ({
   return (
     !!breadCrumb?.length && (
       <Breadcrumb className="mt-3">
-        <BreadcrumbList>
+        <BreadcrumbList className="text-base">
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href={"/"}>Trang chủ</Link>

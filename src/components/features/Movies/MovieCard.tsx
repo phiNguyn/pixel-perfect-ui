@@ -71,7 +71,7 @@ export default function MovieCard({
           {rank}
         </div>
       )}
-      <div className="relative aspect-[2/3] rounded-lg overflow-hidden shadow-[var(--shadow-card)] group">
+      <div className="relative aspect-[2/3] rounded-lg overflow-hidden shadow-[var(--shadow-card)] group border-2 ring-primary/30 shadow-2xl">
         <MovieImage movie={movie} source="phimapi" />
         <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -109,16 +109,18 @@ export default function MovieCard({
           )}
         </div>
         <div className="absolute top-0 p-2">
-          <div className="w-fit flex items-center gap-1 text-yellow-400 text-[10px] bg-background/30 backdrop-blur-sm px-1.5 py-0.5 rounded">
-            <Star className="w-2.5 h-2.5 fill-current" />
-            <span>{movie?.tmdb?.vote_average}</span>
+          <div className="w-fit flex items-center gap-1 text-yellow-400 text-[10px] bg-background/50 backdrop-blur-sm px-1.5 py-0.5 rounded">
+            <Star className="size-3 fill-current" />
+            <span className="text-xs">
+              {movie?.tmdb?.vote_average ?? movie.imdb.vote_average}
+            </span>
           </div>
         </div>
       </div>
       <div className="mt-2 text-xs md:text-sm font-bold text-foreground line-clamp-1 leading-snug">
         {movie.name}
       </div>
-      <div className="text-[10px] md:text-xs text-muted-foreground line-clamp-1 leading-snug">
+      <div className="text-[10px] md:text-sm text-muted-foreground line-clamp-1 leading-snug">
         {movie.origin_name}
       </div>
       <p className="text-[8px] md:text-[10px] text-muted-foreground mt-0.5 line-clamp-1">

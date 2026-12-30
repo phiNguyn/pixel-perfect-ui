@@ -120,7 +120,7 @@ function FavoriteCard({ favorite, onRemove }: FavoriteCardProps) {
         href={`/phim/${favorite.movieSlug}?source=${favorite.source}`}
         className="block"
       >
-        <div className="relative aspect-[2/3] rounded-lg overflow-hidden shadow-[var(--shadow-card)]">
+        <div className="relative aspect-[2/3] rounded-lg overflow-hidden shadow-[var(--shadow-card)] border-2 ring-primary/30">
           <MovieImage
             movie={{
               slug: favorite.movieSlug,

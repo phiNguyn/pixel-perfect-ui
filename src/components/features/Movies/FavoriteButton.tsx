@@ -80,7 +80,7 @@ export function FavoriteButton({
       onClick={handleToggle}
       disabled={isLoading || isChecking}
       className={cn(
-        "transition-all duration-200",
+        "transition-all duration-200 border-2",
         isFavorited && [
           "bg-transparent",
           "border-primary hover:border-primary/80",

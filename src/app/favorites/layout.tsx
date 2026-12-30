@@ -34,7 +34,7 @@ export default function FavoritesLayout({
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 p-1 bg-muted/50 rounded-lg w-fit mb-6">
+      <div className="flex items-center gap-1 p-1 bg-muted/50 rounded-lg w-fit mb-6 ring-2 ring-primary/30">
         {tabs.map((tab) => {
           const isActive = pathname === tab.href;
           const Icon = tab.icon;
@@ -45,7 +45,7 @@ export default function FavoritesLayout({
               className={cn(
                 "flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-background text-foreground shadow-sm"
+                  ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >

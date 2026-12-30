@@ -34,7 +34,11 @@ export default function WatchHistoryRow() {
           </span>
         </div>
         {watchHistory.length > 0 && (
-          <Link href={"/watch-histories"} className="flex items-center gap-1">
+          <Link
+            prefetch={false}
+            href={"/watch-histories"}
+            className="flex items-center gap-1"
+          >
             <Button variant="secondary">
               Lịch sử xem <ChevronRight className="w-3.5 h-3.5" />
             </Button>
@@ -90,7 +94,7 @@ function WatchHistoryCard({
         }}
         size="icon"
         variant="secondary"
-        className="absolute top-1.5 size-8 right-1.5 z-20 flex items-center justify-center shadow-md "
+        className="absolute top-1.5 size-8 right-1.5 z-20 flex items-center justify-center shadow-md border-2"
       >
         <X className="w-3 h-3" />
       </Button>

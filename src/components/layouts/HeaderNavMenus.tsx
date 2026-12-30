@@ -79,7 +79,7 @@ export function HeaderNavMenus({
                 <BadgeSkeleton count={4} />
               </div>
             ) : (
-              <div className="grid grid-cols-4 gap-1 p-2 w-[480px]">
+              <div className="grid grid-cols-4 gap-1 p-2 w-[500px]">
                 {countries
                   .sort((a, b) => a.name.localeCompare(b.name))
                   .map((c) => (
@@ -107,7 +107,7 @@ export function HeaderNavMenus({
             Danh sách
           </NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid grid-cols-4 gap-1 p-2 w-[600px]">
+            <div className="grid grid-cols-4 gap-1 p-2 w-[720px]">
               {categories.map((c) => {
                 const Icon = c.icon;
                 return (

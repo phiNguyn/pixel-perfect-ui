@@ -371,7 +371,7 @@ export function WatchHistoryGridCard({
             }}
             size="icon"
             variant="outline"
-            className="absolute top-1.5 right-1.5 z-20 size-8 bg-gray-500/90 flex items-center justify-center shadow-md"
+            className="absolute top-1.5 right-1.5 z-20 size-8 flex items-center justify-center shadow-md border-2"
           >
             <X className="w-3 h-3" />
           </Button>
@@ -534,8 +534,7 @@ export function WatchHistoryListRow({
           <Button
             onClick={() => onRemove(item.slug)}
             size="icon"
-            variant="ghost"
-            className="text-destructive hover:text-destructive hover:bg-destructive/10"
+            variant="destructive"
           >
             <Trash2 className="w-4 h-4" />
           </Button>

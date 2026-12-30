@@ -212,7 +212,7 @@ function CollectionMovieCard({ item, onRemove }: CollectionMovieCardProps) {
         href={`/phim/${item.movieSlug}?source=${item.source}`}
         className="block"
       >
-        <div className="relative aspect-[2/3] rounded-lg overflow-hidden shadow-[var(--shadow-card)]">
+        <div className="relative aspect-[2/3] rounded-lg overflow-hidden shadow-[var(--shadow-card)] border-2 ring-primary/30">
           <MovieImage
             movie={{
               slug: item.movieSlug,
