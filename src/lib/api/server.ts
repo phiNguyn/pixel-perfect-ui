@@ -62,20 +62,6 @@ export interface MoviesListResponse {
 }
 
 export async function fetchMovieDetail(slug: string) {
-  // gọi API chính
-  const res = await fetch(`${BASE_URL}/phim/${slug}`, {
-    next: { revalidate: 3600 },
-  });
-
-  if (res.ok) {
-    const data = await res.json();
-
-    // check data rỗng (quan trọng)
-    if (data?.data?.item) {
-      return data;
-    }
-  }
-
   // fallback API
   const fallbackRes = await fetch(`https://phimapi.com/phim/${slug}`, {
     next: { revalidate: 3600 },

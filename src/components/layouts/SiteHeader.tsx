@@ -7,7 +7,6 @@ import { useQueryCategories } from "@/lib/api/categories/categorieQuery";
 import {
   useQueryMovies,
   useQueryPhimApiSearchMovie,
-  useQuerySearchMovie,
 } from "@/lib/api/movies/movieQuery";
 import { Country, Movie, SearchMovie } from "@/lib/api/movies/movieInterface";
 import useDebounce from "@/hooks/useDebounce";

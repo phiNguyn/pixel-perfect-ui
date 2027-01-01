@@ -54,3 +54,21 @@ export function formatHoursToHMS(
   parts.push(`${s}s`);
   return parts.join(" ");
 }
+
+export const getPoinMovie = (a: number, b: number): number => Math.max(a, b);
+export const stripHtml = (html?: string) => {
+  if (!html) return "";
+
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+};

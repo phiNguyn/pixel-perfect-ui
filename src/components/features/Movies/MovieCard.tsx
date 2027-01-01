@@ -3,7 +3,7 @@
 import { Star } from "lucide-react";
 import Link from "next/link";
 import { Movie } from "@/lib/api/movies/movieInterface";
-import { cn } from "@/lib/utils";
+import { cn, getPoinMovie } from "@/lib/utils";
 import { analytics } from "@/lib/analytics";
 import MovieImage from "./MovieImage";
 import MoviePreview from "./MoviePreview";
@@ -111,8 +111,8 @@ export default function MovieCard({
         <div className="absolute top-0 p-2">
           <div className="w-fit flex items-center gap-1 text-yellow-400 text-[10px] bg-background/50 backdrop-blur-sm px-1.5 py-0.5 rounded">
             <Star className="size-3 fill-current" />
-            <span className="text-xs">
-              {movie?.tmdb?.vote_average ?? movie.imdb.vote_average}
+            <span className="text-[10px] md:text-xs">
+              {getPoinMovie(movie?.imdb?.vote_average, movie.tmdb.vote_average)}
             </span>
           </div>
         </div>

@@ -1,8 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { moviesApi, MoviesApi, ophimApi } from "./movieApi";
+import { moviesApi } from "./movieApi";
 import { QueryResult } from "@/hooks/useQueryResult";
 import { phimApi } from "./phimApi";
-import { phimApiDetail } from "../phimapi/phimApi";
 
 export const useQueryMovies = <TData = unknown>(
   query: QueryResult,
@@ -46,10 +45,7 @@ export const useQueryMovie = (
   return useQuery({
     queryKey: ["movie", id, peoples, source],
     enabled: !!id,
-    queryFn: () =>
-      source === "phimapi"
-        ? moviesApi.findOne(id as string, peoples)
-        : ophimApi.findOne(id as string, peoples),
+    queryFn: () => moviesApi.findOne(id as string, peoples),
     retry: false,
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
@@ -61,23 +57,14 @@ export const useQueryPhimApi = (id?: string, enabled = false) => {
   return useQuery({
     queryKey: ["phimapiDetail", id],
     enabled: !!id && enabled,
-    queryFn: () => phimApiDetail.findOne(id as string),
+    queryFn: () => phimApi.findOne(id as string),
     retry: false,
     staleTime: 5 * 60 * 1000,
   });
 };
 
-export const useQuerySearchMovie = <TData = unknown>(q: string) => {
-  return useQuery<TData>({
-    queryKey: ["movies", q],
-    enabled: !!q,
-    queryFn: () => ophimApi.searchMovie<TData>(q as string),
-    retry: false,
-    staleTime: 5 * 60 * 1000,
-  });
-};
 export const useQueryPhimApiSearchMovie = <TData = unknown>(q: string) => {
-    return useQuery<TData>({
+  return useQuery<TData>({
     queryKey: ["phimapi", q],
     enabled: !!q,
     queryFn: () => phimApi.searchMovie<TData>(q as string),

@@ -15,10 +15,15 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -128,8 +133,8 @@ export default function NotificationBell({ className }: NotificationBellProps) {
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
         <Button
           type="button"
           size="icon"
@@ -148,8 +153,8 @@ export default function NotificationBell({ className }: NotificationBellProps) {
             </span>
           )}
         </Button>
-      </PopoverTrigger>
-      <PopoverContent align="end" className="w-[min(100vw-2rem,380px)] p-0">
+      </SheetTrigger>
+      <SheetContent className="w-[min(100vw-2rem,380px)] h-[max(100vh-2rem)] p-0 rounded-xl m-4">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <div className="text-sm font-semibold">Thông báo</div>
           {unreadCount > 0 && (
@@ -178,7 +183,7 @@ export default function NotificationBell({ className }: NotificationBellProps) {
             </p>
           </div>
         ) : (
-          <ScrollArea className="max-h-[360px] overflow-auto">
+          <ScrollArea className="overflow-auto">
             <div className="divide-y">
               {notifications.map((item) => (
                 <NotificationRow
@@ -193,7 +198,6 @@ export default function NotificationBell({ className }: NotificationBellProps) {
 
         <div className="border-t p-2">
           <Button
-            variant="ghost"
             size="sm"
             className="w-full text-xs"
             asChild
@@ -202,7 +206,7 @@ export default function NotificationBell({ className }: NotificationBellProps) {
             <Link href="/notifications">Xem tất cả thông báo</Link>
           </Button>
         </div>
-      </PopoverContent>
-    </Popover>
+      </SheetContent>
+    </Sheet>
   );
 }

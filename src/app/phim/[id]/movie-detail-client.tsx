@@ -5,12 +5,9 @@ import dynamic from "next/dynamic";
 import { Bookmark, Play, Share2, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { useEffect, useMemo, useState, useRef, Fragment } from "react";
-import { useQueryMovie, useQueryPhimApi } from "@/lib/api/movies/movieQuery";
-import {
-  Episode,
-  convertPhimApiToIMovieDetail,
-} from "@/lib/api/movies/movieInterface";
+import { useEffect, useMemo, useState, useRef } from "react";
+import { useQueryMovie } from "@/lib/api/movies/movieQuery";
+import { Episode } from "@/lib/api/movies/movieInterface";
 import Cast from "@/components/features/Movies/Cast";
 import { useHistoryStore } from "@/stores/useHistoryStore";
 import MovieImage from "@/components/features/Movies/MovieImage";
@@ -31,6 +28,7 @@ import { FavoriteButton } from "@/components/features/Movies/FavoriteButton";
 import { excludedSlugs } from "@/constants/blocked-movies";
 import Link from "next/link";
 import DetailRow from "@/components/Common/DetailRow";
+import { getPoinMovie } from "@/lib/utils";
 
 // Lazy load MoviePlayer - heavy với hls.js, chỉ cần khi user chọn episode
 const MoviePlayer = dynamic(
@@ -65,12 +63,12 @@ export default function MovieDetail({ id }: { id: string }) {
     isError,
     refetch,
   } = useQueryMovie(id as string, undefined, source);
-  const {
-    data: rawDataPhimApi,
-    isError: isErrorPhimApi,
-    isLoading: isLoadingPhimApi,
-    refetch: refetchPhimApi,
-  } = useQueryPhimApi(id as string, isPhimApi);
+  // const {
+  //   data: rawDataPhimApi,
+  //   isError: isErrorPhimApi,
+  //   isLoading: isLoadingPhimApi,
+  //   refetch: refetchPhimApi,
+  // } = useQueryPhimApi(id as string, isPhimApi);
   const {
     data: castData,
     isLoading: isLoadingCast,
@@ -79,16 +77,14 @@ export default function MovieDetail({ id }: { id: string }) {
 
   // 👉 normalize data
   const movieData = rawData as any;
-  const phimApiData = rawDataPhimApi as any;
+  // const phimApiData = rawDataPhimApi as any;
 
   const movie = useMemo(() => {
-    if (isPhimApi) {
-      return phimApiData
-        ? convertPhimApiToIMovieDetail(phimApiData)
-        : undefined;
-    }
+    // if (isPhimApi) {
+    //   return phimApiData ? movieData?.data?.item : undefined;
+    // }
     return movieData?.data?.item;
-  }, [isPhimApi, phimApiData, movieData]);
+  }, [isPhimApi, movieData]);
 
   const movieSlug = movie?.slug ?? id;
   const { data: movieViewCount = 0 } = useQueryMovieViewCount(
@@ -97,9 +93,9 @@ export default function MovieDetail({ id }: { id: string }) {
   );
 
   // 👉 loading + error theo source
-  const loading = isPhimApi ? isLoadingPhimApi : isLoading;
-  const loadingCast = isPhimApi ? isLoadingPhimApi : isLoadingCast;
-  const error = isPhimApi ? isErrorPhimApi : isError;
+  const loading = isLoading;
+  const loadingCast = isLoadingCast;
+  const error = isError;
 
   // 👉 breadcrumb
   // const breadCrumb = isPhimApi
@@ -124,7 +120,7 @@ export default function MovieDetail({ id }: { id: string }) {
 
   const [selectedEp, setSelectedEp] = useState<Episode>();
   const [selectedServer, setSelectedServer] = useState<any>(null);
-  const [commentCount, setCommentCount] = useState(0);
+  // const [commentCount, setCommentCount] = useState(0);
 
   const {
     addWatchHistory,
@@ -295,22 +291,9 @@ export default function MovieDetail({ id }: { id: string }) {
   }, [movie, selectedServer, searchParams?.get("ep")]);
 
   if (loading) return <MovieDetailSkeleton />;
-  if (error)
-    return (
-      <MovieNotFound
-        onRetry={isPhimApi ? refetchPhimApi : refetch}
-        type="error"
-        slug={id}
-      />
-    );
+  if (error) return <MovieNotFound onRetry={refetch} type="error" slug={id} />;
   if (!movie)
-    return (
-      <MovieNotFound
-        onRetry={isPhimApi ? refetchPhimApi : refetch}
-        type="not-found"
-        slug={id}
-      />
-    );
+    return <MovieNotFound onRetry={refetch} type="not-found" slug={id} />;
   return (
     <>
       <div className="mb-4">
@@ -361,7 +344,10 @@ export default function MovieDetail({ id }: { id: string }) {
                   <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm text-muted-foreground font-medium">
                     <span className="flex items-center gap-1 text-primary font-bold">
                       <Star className="w-3.5 h-3.5 fill-current" />
-                      {movie.tmdb?.vote_average ?? "—"}
+                      {getPoinMovie(
+                        movie.tmdb?.vote_average,
+                        movie.imdb?.vote_average,
+                      )}
                     </span>
                     {movie.year && (
                       <>
@@ -440,7 +426,7 @@ export default function MovieDetail({ id }: { id: string }) {
                             aria-label="Trailer"
                             name="trailer"
                             variant="outline"
-                            className="rounded-2xl gap-2 bg-background/40 backdrop-blur-md border-border/60 hover:border-primary/50 px-6 py-6 font-semibold"
+                            className="rounded-2xl gap-2 bg-background/40 backdrop-blur-md border-2 border-border/60 hover:border-primary/50 px-6 py-6 font-semibold"
                           >
                             <Play className="w-4 h-4" /> Trailer
                           </Button>
@@ -492,7 +478,7 @@ export default function MovieDetail({ id }: { id: string }) {
                               );
                             });
                         }}
-                        className="w-12 h-12 rounded-2xl bg-background/40 backdrop-blur-md border border-border/60 hover:border-primary/50 text-foreground transition-all hover:scale-105"
+                        className="w-12 h-12 rounded-2xl bg-background/40 backdrop-blur-md border-2 border-border/60 hover:border-primary/50 text-foreground transition-all hover:scale-105"
                       >
                         <Share2 className="w-4 h-4" />
                       </Button>
@@ -525,7 +511,7 @@ export default function MovieDetail({ id }: { id: string }) {
                               size="icon"
                               aria-label="Lưu"
                               name="bookmark"
-                              className="w-12 h-12 rounded-2xl bg-background/40 backdrop-blur-md border border-border/60 hover:border-primary/50 text-foreground transition-all hover:scale-105"
+                              className="w-12 h-12 rounded-2xl bg-background/40 backdrop-blur-md border-2 border-border/60 hover:border-primary/50 text-foreground transition-all hover:scale-105"
                             >
                               <Bookmark className="w-4 h-4" />
                             </Button>

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { fetchMovieDetail } from "@/lib/api/server";
 import MovieDetail from "./movie-detail-client";
+import { stripHtml } from "@/lib/utils";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -11,14 +12,6 @@ export const dynamic = "force-dynamic";
 
 // Normalize both API response structures
 function normalizeMovieData(data: any) {
-  // ophim structure
-  if (data?.data?.item) {
-    return {
-      movie: data.data.item,
-      seoOnPage: data.data.seoOnPage,
-      source: "ophim" as const,
-    };
-  }
   // phimapi fallback structure
   if (data?.movie) {
     return {
@@ -60,7 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     return {
       title: seoOnPage?.titleHead || `${movie.name} - Pinuss Flix`,
-      description: seoOnPage?.descriptionHead || movie.content?.slice(0, 160),
+      description:
+        seoOnPage?.descriptionHead || stripHtml(movie.content)?.slice(0, 160),
       robots: "index, follow",
       alternates: {
         canonical: pageUrl,
@@ -68,7 +62,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       openGraph: {
         type: "video.movie",
         title: seoOnPage?.titleHead || movie.name,
-        description: seoOnPage?.descriptionHead || movie.content?.slice(0, 160),
+        description:
+          seoOnPage?.descriptionHead || stripHtml(movie.content)?.slice(0, 160),
         images: [
           {
             url: posterUrl,
@@ -83,13 +78,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: {
         card: "summary_large_image",
         title: movie.name,
-        description: seoOnPage?.descriptionHead || movie.content?.slice(0, 160),
+        description:
+          seoOnPage?.descriptionHead || stripHtml(movie.content)?.slice(0, 160),
         images: [posterUrl],
       },
       other: seoOnPage?.seoSchema
         ? {
-          "script:ld+json": JSON.stringify(seoOnPage.seoSchema),
-        }
+            "script:ld+json": JSON.stringify(seoOnPage.seoSchema),
+          }
         : undefined,
     };
   } catch {
