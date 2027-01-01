@@ -94,22 +94,22 @@ export default function MovieCard({
         </div> */}
         <div className="absolute top-2 right-2 flex flex-col gap-1">
           {movie.episode_current === "Trailer" ? (
-            <span className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] font-medium px-1.5 py-0.5 rounded">
+            <span className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] font-medium px-1 md:px-1.5 py-0.5 rounded">
               {movie.episode_current}
             </span>
           ) : (
             movie.last_episodes.slice(0, 2).map((ep, idx) => (
               <span
                 key={idx}
-                className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] md:text-xs font-medium px-1.5 py-0.5 rounded"
+                className="bg-background/80 backdrop-blur-sm text-foreground text-[10px] md:text-xs font-medium px-1 md:px-1.5 py-0.5 rounded"
               >
                 {getEpisodeBadge(ep.server_name, ep.name)}
               </span>
             ))
           )}
         </div>
-        <div className="absolute top-0 p-2">
-          <div className="w-fit flex items-center gap-1 text-yellow-400 text-[10px] bg-background/50 backdrop-blur-sm px-1.5 py-0.5 rounded">
+        <div className="absolute top-2 left-2">
+          <div className="w-fit flex items-center gap-1 text-yellow-400 text-[10px] bg-background/50 backdrop-blur-sm px-1 md:px-1.5 py-0.5 rounded">
             <Star className="size-3 fill-current" />
             <span className="text-[10px] md:text-xs">
               {getPoinMovie(movie?.imdb?.vote_average, movie.tmdb.vote_average)}
