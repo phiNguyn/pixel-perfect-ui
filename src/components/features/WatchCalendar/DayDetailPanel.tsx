@@ -45,7 +45,7 @@ export default function DayDetailPanel({
         <p className="font-medium text-sm md:text-base">{data.formattedDate}</p>
         <div className="flex items-center gap-1.5 text-sm font-semibold text-primary">
           <Clock className="h-4 w-4" />
-          {formatWatchHours(data.totalWatchHours)}
+          {formatWatchDuration(data.totalWatchSeconds)}
         </div>
       </div>
 

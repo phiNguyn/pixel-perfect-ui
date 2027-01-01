@@ -12,7 +12,7 @@ import {
   useQueryWatchCalendarDay,
   useQueryWatchCalendarMonth,
 } from "@/lib/api/watchCalendar/watchCalendarQuery";
-import { formatWatchHours } from "@/lib/utils/watchTime";
+import { formatWatchDuration } from "@/lib/utils/watchTime";
 import { cn, formatHoursToHMS } from "@/lib/utils";
 import {
   StatsBarChart,
@@ -209,7 +209,7 @@ export default function WatchCalendarClient() {
             <p className="text-center text-sm text-muted-foreground">
               Tháng này:{" "}
               <span className="text-primary font-semibold">
-                {formatWatchHours(monthData.monthTotalWatchHours)}
+                {formatWatchDuration(monthData.monthTotalWatchSeconds)}
               </span>
               {" · "}
               {monthData.activeDays.length} ngày có xem phim
@@ -355,7 +355,7 @@ export default function WatchCalendarClient() {
                                   loading="lazy"
                                   style={{ zIndex: 10 + i }}
                                   className={cn(
-                                    "relative h-8 w-6 sm:h-10 sm:w-7 md:h-14 md:w-10 lg:h-16 lg:w-12 rounded-[3px] md:rounded object-cover ring-1 ring-background/80 bg-muted shadow-md",
+                                    "relative h-8 w-6 sm:h-10 sm:w-7 md:h-14 md:w-10 lg:h-24 lg:w-16 rounded-[3px] md:rounded object-cover ring-1 ring-background/80 bg-muted shadow-md",
                                     i > 0 && "-ml-3 sm:-ml-4 md:-ml-5 lg:-ml-6",
                                     i % 2 === 0
                                       ? "-rotate-[12deg]"

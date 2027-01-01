@@ -9,7 +9,7 @@ import {
   useAdminQueryUserWatchCalendarDay,
   useAdminQueryUserWatchCalendarMonth,
 } from "@/lib/api/admin/adminQuery";
-import { formatWatchHours } from "@/lib/utils/watchTime";
+import { formatWatchDuration } from "@/lib/utils/watchTime";
 import { cn } from "@/lib/utils";
 
 interface UserWatchCalendarTabProps {
@@ -78,7 +78,7 @@ export default function UserWatchCalendarTab({
         <p className="text-sm text-muted-foreground text-center">
           Tháng {month}/{year}:{" "}
           <span className="text-primary font-semibold">
-            {formatWatchHours(monthData.monthTotalWatchHours)}
+            {formatWatchDuration(monthData.monthTotalWatchSeconds)}
           </span>
           {" · "}
           {monthData.activeDays.length} ngày có xem phim

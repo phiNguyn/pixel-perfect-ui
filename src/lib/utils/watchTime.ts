@@ -10,12 +10,21 @@ export function formatWatchHours(hours: number): string {
 }
 
 export function formatWatchDuration(seconds: number): string {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  if (hours > 0) {
-    return `${hours}g ${minutes}p`;
-  } else if (minutes > 0) return `${minutes} phút`;
-  return `${seconds} giây`;
+  const total = Math.max(0, Math.floor(seconds));
+
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+
+  return (
+    [
+      h > 0 ? `${h}g` : "",
+      m > 0 || h > 0 ? `${String(m).padStart(2, "0")}p` : "",
+      s > 0 || m > 0 || h > 0 ? `${String(s).padStart(2, "0")}s` : "",
+    ]
+      .filter(Boolean)
+      .join(" ") || "0s"
+  );
 }
 
 export function getDisplayName(
